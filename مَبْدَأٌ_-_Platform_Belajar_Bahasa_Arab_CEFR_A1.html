@@ -1,0 +1,2720 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="terracotta">
+  <title>مَبْدَأٌ — Pembelajaran Bahasa Arab CEFR A1</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Terracotta) */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --surface-card: #fcf8f2;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --arch-featured-border: #c98a6b;
+      --badge-emerald-border: #b5d6c9;
+      --btn-outline-border: #c4b29e;
+      --error-border: #e2b3b3;
+
+      /* Accents */
+      --primary: #b84a24;
+      --primary-hover: #9d3c1b;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --secondary-container: #f6ead3;
+      --tertiary: #1d6356;
+      --tertiary-hover: #154c42;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --error-container: #fae5e5;
+      --on-error-container: #7c1818;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Mascot tokens */
+      --owl-body: #31577d;
+      --owl-cap: #243b5a;
+      --owl-belly: #ffe7a3;
+      --owl-beak: #ffd36e;
+      --owl-book: #d87a56;
+      --owl-white: #ffffff;
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', 'Noto Sans Arabic', serif;
+      --font-body: 'Plus Jakarta Sans', 'Noto Sans Arabic', sans-serif;
+      --font-label: 'Plus Jakarta Sans', 'Noto Sans Arabic', sans-serif;
+      --font-arabic: 'Noto Sans Arabic', sans-serif;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.85rem, 1.45rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.3rem, 1.12rem + 0.6vw, 1.65rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.08);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, var(--outline-variant), var(--data-3), var(--outline-variant));
+      --toast-shadow: 0 10px 28px rgb(38 27 21 / 0.14);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .app-shell * { min-width: 0; }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .brand-ar {
+      font-family: var(--font-arabic);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--primary);
+      direction: rtl;
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-family: var(--font-headline);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Typography */
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0 0 var(--space-xs);
+    }
+    .muted {
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Arabic Typography */
+    .ar {
+      font-family: var(--font-arabic);
+      direction: rtl;
+      unicode-bidi: isolate;
+      letter-spacing: 0;
+      text-transform: none;
+      line-height: 1.85;
+    }
+    .ar-lg {
+      font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.75rem);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .ar-xl {
+      font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .ar-md {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Brass Diamond Ornamental Rule */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-block: var(--space-md);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Panels & Arch Cards */
+    .panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .panel-soft {
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .arch-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--arch-featured-border);
+    }
+    .arch-card.is-emerald {
+      background: var(--tertiary-container);
+      border-color: var(--badge-emerald-border);
+    }
+
+    /* Badges */
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--badge-emerald-border);
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .badge-brass {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--secondary-container);
+      color: var(--secondary);
+      border: 1px solid var(--outline-variant);
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .badge-terracotta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--arch-featured-border);
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: var(--rounded-full);
+      border: 1px solid transparent;
+      font-family: var(--font-label);
+      font-size: var(--body-size);
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--on-surface);
+      border-color: var(--btn-outline-border);
+    }
+    .btn-secondary:hover:not(:disabled) { background: var(--surface-container); }
+
+    .btn-emerald {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-emerald:hover:not(:disabled) { background: var(--tertiary-hover); }
+
+    .btn-danger {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error-border);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 8px 16px;
+      font-size: 0.875rem;
+    }
+    .btn-audio {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      border: var(--warm-hairline);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-audio:hover { background: var(--surface-container-high); }
+
+    /* Focus Rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+    }
+    .field label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .input, .select, .textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .select {
+      padding-right: 34px;
+    }
+    .textarea {
+      min-height: 104px;
+      resize: vertical;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--primary);
+      outline: 2px solid var(--focus);
+      outline-offset: 1px;
+    }
+
+    /* Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(265px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Welcome Layout */
+    .welcome-hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .role-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Student Summary & Progress */
+    .student-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-lg);
+    }
+    .student-identity {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Theme Navigation Tabs */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-xs);
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      border: var(--warm-hairline);
+    }
+    .tab-btn {
+      flex: 1 1 auto;
+      min-height: 44px;
+      padding: 8px 16px;
+      border: 0;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .tab-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Flashcards */
+    .vocab-card {
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .vocab-card.is-mastered {
+      border-color: var(--badge-emerald-border);
+      background: var(--tertiary-container);
+    }
+    .vocab-meaning {
+      min-height: 48px;
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: 1px dashed var(--outline-variant);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .vocab-meaning.is-hidden {
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    /* Focus Flashcard Deck */
+    .focus-deck {
+      max-width: 560px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .focus-card {
+      min-height: 260px;
+      background: var(--surface-card);
+      border: 2px solid var(--arch-featured-border);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-xl) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow-raised);
+    }
+
+    /* Hiwar Bubbles */
+    .hiwar-stream {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .bubble {
+      max-width: 82%;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded-lg);
+      border: var(--warm-hairline);
+      background: var(--surface-card);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .bubble.speaker-a {
+      justify-self: start;
+      border-left: 4px solid var(--primary);
+    }
+    .bubble.speaker-b {
+      justify-self: end;
+      background: var(--tertiary-container);
+      border-color: var(--badge-emerald-border);
+      border-right: 4px solid var(--tertiary);
+    }
+    .bubble-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Story & Grammar */
+    .story-line {
+      padding: var(--space-md);
+      border-bottom: var(--warm-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .story-line:last-child { border-bottom: 0; }
+    .story-line.is-reading {
+      background: var(--primary-container);
+      border-radius: var(--rounded);
+    }
+
+    .kaidah-card {
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .example-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Quiz */
+    .quiz-option {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 18px;
+      text-align: left;
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+    .quiz-option.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+      font-weight: 600;
+    }
+    .quiz-option.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+
+    .word-bank, .word-answer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      direction: rtl;
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      min-height: 68px;
+      align-items: center;
+    }
+    .word-answer {
+      background: var(--surface-card);
+      border: 2px dashed var(--outline);
+    }
+    .word-bank {
+      background: var(--surface-container);
+    }
+    .word-chip {
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--btn-outline-border);
+      background: var(--surface-card);
+      font-family: var(--font-arabic);
+      font-size: 1.2rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .word-chip:hover:not(:disabled) {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .feedback-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .feedback-box.is-ok {
+      background: var(--tertiary-container);
+      border: 1px solid var(--badge-emerald-border);
+    }
+    .feedback-box.is-err {
+      background: var(--error-container);
+      border: 1px solid var(--error-border);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-card);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th {
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      padding: 12px 14px;
+      border-bottom: var(--warm-hairline);
+    }
+    td {
+      padding: 12px 14px;
+      border-bottom: var(--warm-hairline);
+      font-variant-numeric: tabular-nums;
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: 0; }
+
+    /* Toast */
+    .toast-region {
+      position: fixed;
+      right: var(--space-lg);
+      bottom: var(--space-lg);
+      z-index: 40;
+      display: grid;
+      gap: var(--space-sm);
+      max-width: min(360px, calc(100vw - 2rem));
+    }
+    .toast {
+      background: var(--on-surface);
+      color: var(--background);
+      padding: 12px 18px;
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--toast-shadow);
+      font-weight: 500;
+    }
+    .toast.is-error {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Figures */
+    .stat-num {
+      font-family: var(--font-headline);
+      font-size: 2.25rem;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .row-between {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .row-gap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .stack-sm { display: grid; gap: var(--space-sm); }
+    .stack-md { display: grid; gap: var(--space-md); }
+    .stack-lg { display: grid; gap: var(--space-lg); }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 760px) {
+      .welcome-hero, .two-col {
+        grid-template-columns: 1fr;
+      }
+      .bubble { max-width: 96%; }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell { padding: var(--space-md); }
+      .panel, .panel-soft { padding: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header id="topbar" class="topbar"></header>
+    <main id="app" aria-live="polite"></main>
+  </div>
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ===== DATA MATERI LENGKAP (CEFR A1: التَّعَارُفُ, أُسْرَتِي, مَدْرَسَتِي) ===== */
+    const DEFAULT_PIN = `1234`;
+
+    const THEMES = {
+      taaruf: {
+        id: `taaruf`,
+        ar: `التَّعَارُفُ`,
+        title: `Perkenalan`,
+        subtitle: `Salam, identitas diri, asal kota, dan dialog perkenalan`,
+        featured: true,
+        vocab: [
+          { ar: `السَّلَامُ عَلَيْكُمْ`, id: `Semoga keselamatan atas kalian`, cat: `Salam & Sapaan` },
+          { ar: `وَعَلَيْكُمُ السَّلَامُ`, id: `Dan semoga keselamatan atas kalian`, cat: `Salam & Sapaan` },
+          { ar: `أَهْلًا وَسَهْلًا`, id: `Selamat datang`, cat: `Salam & Sapaan` },
+          { ar: `مَرْحَبًا`, id: `Halo`, cat: `Salam & Sapaan` },
+          { ar: `صَبَاحُ الْخَيْرِ`, id: `Selamat pagi`, cat: `Salam & Sapaan` },
+          { ar: `مَسَاءُ الْخَيْرِ`, id: `Selamat sore / malam`, cat: `Salam & Sapaan` },
+          { ar: `بِخَيْرٍ`, id: `Baik / dalam keadaan baik`, cat: `Salam & Sapaan` },
+          { ar: `الْحَمْدُ لِلَّهِ`, id: `Segala puji bagi Allah / Alhamdulillah`, cat: `Salam & Sapaan` },
+          { ar: `شُكْرًا`, id: `Terima kasih`, cat: `Salam & Sapaan` },
+          { ar: `عَفْوًا`, id: `Sama-sama`, cat: `Salam & Sapaan` },
+          { ar: `تَشَرَّفْنَا`, id: `Senang berkenalan`, cat: `Salam & Sapaan` },
+          { ar: `مَعَ السَّلَامَةِ`, id: `Sampai jumpa`, cat: `Salam & Sapaan` },
+          { ar: `إِلَى اللِّقَاءِ`, id: `Sampai bertemu lagi`, cat: `Salam & Sapaan` },
+          { ar: `كَيْفَ حَالُكَ؟ / كَيْفَ حَالُكِ؟`, id: `Apa kabarmu? (lk / pr)`, cat: `Ungkapan Tanya` },
+          { ar: `مَا اسْمُكَ؟ / مَا اسْمُكِ؟`, id: `Siapa namamu? (lk / pr)`, cat: `Ungkapan Tanya` },
+          { ar: `مِنْ أَيْنَ أَنْتَ؟ / مِنْ أَيْنَ أَنْتِ؟`, id: `Dari mana kamu? (lk / pr)`, cat: `Ungkapan Tanya` },
+          { ar: `هَلْ؟`, id: `Apakah?`, cat: `Ungkapan Tanya` },
+          { ar: `نَعَمْ`, id: `Ya`, cat: `Jawaban` },
+          { ar: `أَنَا`, id: `Saya / aku`, cat: `Dhamir` },
+          { ar: `أَنْتَ / أَنْتِ`, id: `Kamu (lk / pr)`, cat: `Dhamir` },
+          { ar: `هُوَ / هِيَ`, id: `Dia (lk / pr)`, cat: `Dhamir` },
+          { ar: `اِسْمٌ`, id: `Nama`, cat: `Identitas & Tempat` },
+          { ar: `مَدِينَةٌ`, id: `Kota`, cat: `Identitas & Tempat` },
+          { ar: `بَلَدٌ`, id: `Negara / negeri`, cat: `Identitas & Tempat` },
+          { ar: `إِنْدُونِيسِيَا`, id: `Indonesia`, cat: `Identitas & Tempat` },
+          { ar: `بَنْدُونْغُ`, id: `Bandung`, cat: `Identitas & Tempat` },
+          { ar: `جَاكَرْتَا`, id: `Jakarta`, cat: `Identitas & Tempat` },
+          { ar: `مِصْرُ`, id: `Mesir`, cat: `Identitas & Tempat` },
+          { ar: `مَكَّةُ`, id: `Makkah`, cat: `Identitas & Tempat` },
+          { ar: `طَالِبٌ / طَالِبَةٌ`, id: `Pelajar / mahasiswa (lk / pr)`, cat: `Pendidikan & Profesi` },
+          { ar: `مُدَرِّسٌ / مُدَرِّسَةٌ`, id: `Guru (lk / pr)`, cat: `Pendidikan & Profesi` },
+          { ar: `جَامِعَةٌ`, id: `Universitas`, cat: `Pendidikan & Profesi` },
+          { ar: `مَدْرَسَةٌ`, id: `Sekolah`, cat: `Pendidikan & Profesi` },
+          { ar: `بَيْتٌ`, id: `Rumah`, cat: `Identitas & Tempat` },
+          { ar: `لُغَةٌ`, id: `Bahasa`, cat: `Bahasa` },
+          { ar: `اللُّغَةُ الْعَرَبِيَّةُ`, id: `Bahasa Arab`, cat: `Bahasa` },
+          { ar: `اللُّغَةُ الْإِنْجِلِيزِيَّةُ`, id: `Bahasa Inggris`, cat: `Bahasa` },
+          { ar: `يَدْرُسُ / أَدْرُسُ`, id: `Dia / saya belajar`, cat: `Kata Kerja` },
+          { ar: `يُحِبُّ / أُحِبُّ`, id: `Dia / saya menyukai`, cat: `Kata Kerja` },
+          { ar: `يَسْكُنُ / أَسْكُنُ`, id: `Dia / saya tinggal`, cat: `Kata Kerja` },
+          { ar: `جَمِيلٌ / جَمِيلَةٌ`, id: `Indah (lk / pr)`, cat: `Kata Sifat` },
+          { ar: `كَبِيرٌ / كَبِيرَةٌ`, id: `Besar (lk / pr)`, cat: `Kata Sifat` },
+          { ar: `كَثِيرًا`, id: `Sangat / banyak`, cat: `Keterangan` },
+          { ar: `أَيْضًا`, id: `Juga`, cat: `Keterangan` },
+          { ar: `مِنْ`, id: `Dari`, cat: `Kata Depan` },
+          { ar: `فِي`, id: `Di / di dalam`, cat: `Kata Depan` },
+          { ar: `الْآنَ`, id: `Sekarang`, cat: `Keterangan Waktu` }
+        ],
+        hiwar: [
+          { side: `a`, name: `أَحْمَدُ (Ahmad)`, ar: `السَّلَامُ عَلَيْكُمْ`, id: `Assalamualaikum` },
+          { side: `b`, name: `سَارَةُ (Sarah)`, ar: `وَعَلَيْكُمُ السَّلَامُ، أَهْلًا وَسَهْلًا!`, id: `Waalaikumussalam, selamat datang!` },
+          { side: `a`, name: `أَحْمَدُ (Ahmad)`, ar: `كَيْفَ حَالُكِ؟`, id: `Apa kabarmu?` },
+          { side: `b`, name: `سَارَةُ (Sarah)`, ar: `بِخَيْرٍ، الْحَمْدُ لِلَّهِ، وَأَنْتَ؟`, id: `Baik, alhamdulillah, dan kamu?` },
+          { side: `a`, name: `أَحْمَدُ (Ahmad)`, ar: `أَنَا بِخَيْرٍ، شُكْرًا، مَا اسْمُكِ؟`, id: `Aku baik, terima kasih, siapa namamu?` },
+          { side: `b`, name: `سَارَةُ (Sarah)`, ar: `اِسْمِي سَارَةُ، وَمَا اسْمُكَ؟`, id: `Namaku Sarah, dan namamu?` },
+          { side: `a`, name: `أَحْمَدُ (Ahmad)`, ar: `اِسْمِي أَحْمَدُ، تَشَرَّفْنَا`, id: `Namaku Ahmad, senang berkenalan` },
+          { side: `b`, name: `سَارَةُ (Sarah)`, ar: `تَشَرَّفْنَا، مِنْ أَيْنَ أَنْتَ يَا أَحْمَدُ؟`, id: `Senang berkenalan, kamu dari mana, Ahmad?` },
+          { side: `a`, name: `أَحْمَدُ (Ahmad)`, ar: `أَنَا مِنْ بَنْدُونْغَ، وَأَنْتِ؟`, id: `Aku dari Bandung, dan kamu?` },
+          { side: `b`, name: `سَارَةُ (Sarah)`, ar: `أَنَا مِنْ مَكَّةَ، وَأَنْتَ، هَلْ أَنْتَ طَالِبٌ؟`, id: `Aku dari Makkah, dan kamu, apakah kamu pelajar?` },
+          { side: `a`, name: `أَحْمَدُ (Ahmad)`, ar: `نَعَمْ، أَنَا طَالِبٌ، مَكَّةُ مَدِينَةٌ جَمِيلَةٌ!`, id: `Ya, aku pelajar, Makkah adalah kota yang indah!` },
+          { side: `b`, name: `سَارَةُ (Sarah)`, ar: `شُكْرًا، أَنَا طَالِبَةٌ أَيْضًا`, id: `Terima kasih, aku juga pelajar` },
+          { side: `a`, name: `أَحْمَدُ (Ahmad)`, ar: `مَعَ السَّلَامَةِ`, id: `Sampai jumpa` },
+          { side: `b`, name: `سَارَةُ (Sarah)`, ar: `إِلَى اللِّقَاءِ`, id: `Sampai bertemu lagi` }
+        ],
+        storyTitleAr: `قِصَّةُ أَحْمَدَ`,
+        storyTitleId: `Kisah Ahmad`,
+        story: [
+          { ar: `السَّلَامُ عَلَيْكُمْ`, id: `Assalamualaikum` },
+          { ar: `اِسْمِي أَحْمَدُ`, id: `Namaku Ahmad` },
+          { ar: `أَنَا طَالِبٌ فِي الْجَامِعَةِ`, id: `Aku seorang mahasiswa di universitas` },
+          { ar: `أَنَا مِنْ بَنْدُونْغَ، وَبَنْدُونْغُ مَدِينَةٌ جَمِيلَةٌ فِي إِنْدُونِيسِيَا`, id: `Aku berasal dari Bandung, kota yang indah di Indonesia` },
+          { ar: `الْآنَ أَنَا فِي جَاكَرْتَا`, id: `Sekarang aku berada di Jakarta` },
+          { ar: `أَنَا أَدْرُسُ اللُّغَةَ الْعَرَبِيَّةَ`, id: `Aku sedang belajar bahasa Arab` },
+          { ar: `أَنَا أُحِبُّ اللُّغَةَ الْعَرَبِيَّةَ كَثِيرًا`, id: `Aku sangat menyukai bahasa Arab` },
+          { ar: `أَنَا أَيْضًا مُدَرِّسٌ`, id: `Aku juga seorang guru` },
+          { ar: `تَشَرَّفْنَا، مَعَ السَّلَامَةِ`, id: `Senang berkenalan, sampai jumpa` }
+        ],
+        kaidah: [
+          { title: `Dhamir Orang Pertama & Kedua`, desc: `Penggunaan أَنَا (saya), أَنْتَ (kamu laki-laki), dan أَنْتِ (kamu perempuan).`, ex: `أَنَا أَحْمَدُ، أَنْتَ طَالِبٌ، أَنْتِ طَالِبَةٌ` },
+          { title: `Pertanyaan Berdasarkan Gender`, desc: `Perbedaan harakat akhir kata ganti melekat: كَ untuk laki-laki dan كِ untuk perempuan.`, ex: `مَا اسْمُكَ؟ / مَا اسْمُكِ؟، كَيْفَ حَالُكَ؟ / كَيْفَ حَالُكِ؟` },
+          { title: `Mudzakkar & Muannats`, desc: `Penanda umum bentuk perempuan adalah ta marbutah (ة), dengan catatan tidak semua kata feminin berakhiran ة.`, ex: `طَالِبٌ ← طَالِبَةٌ ، مُدَرِّسٌ ← مُدَرِّسَةٌ ، جَمِيلٌ ← جَمِيلَةٌ` },
+          { title: `Kata Ganti Orang Ketiga`, desc: `Penggunaan هُوَ (dia laki-laki) dan هِيَ (dia perempuan).`, ex: `هُوَ مُدَرِّسٌ، هِيَ مُدَرِّسَةٌ` },
+          { title: `Kalimat Nominal (الْجُمْلَةُ الِاسْمِيَّةُ)`, desc: `Kalimat sederhana yang diawali kata benda (isim) tanpa kata kerja bantu.`, ex: `أَنَا طَالِبٌ، مَكَّةُ مَدِينَةٌ جَمِيلَةٌ، بَنْدُونْغُ مَدِينَةٌ جَمِيلَةٌ` },
+          { title: `Fi'il Mudhari' Orang Pertama`, desc: `Kata kerja aktivitas diri sendiri diawali huruf أَ (bukan يَ).`, ex: `أَدْرُسُ، أُحِبُّ، أَسْكُنُ` },
+          { title: `Kata Depan & Keterangan`, desc: `مِنْ (dari), فِي (di dalam), إِلَى (ke/sampai), مَعَ (bersama), كَثِيرًا (sangat), أَيْضًا (juga). Kata biasa setelah huruf jar berharakat kasrah, sedangkan nama kota tidak bertanwin (mamnu' min ash-sharf) berharakat fathah.`, ex: `فِي الْجَامِعَةِ، إِلَى اللِّقَاءِ، مِنْ بَنْدُونْغَ، مِنْ مَكَّةَ` },
+          { title: `Pertanyaan Ya / Tidak (هَلْ)`, desc: `Digunakan untuk menanyakan kepastian status dan dijawab dengan نَعَمْ.`, ex: `هَلْ أَنْتَ طَالِبٌ؟ نَعَمْ، أَنَا طَالِبٌ` }
+        ],
+        quiz: [
+          [
+            { type: `mc`, q: `Lengkapi pertanyaan untuk laki-laki: مَا اسْمُ ______؟`, opts: [`كَ`, `كِ`, `هُ`], ans: 0, exp: `Untuk lawan bicara laki-laki, akhiran kata ganti milik adalah كَ (مَا اسْمُكَ؟). Akhiran كِ digunakan untuk perempuan.` },
+            { type: `mc`, q: `Bentuk perempuan (muannats) dari kata طَالِبٌ adalah …`, opts: [`طَالِبَةٌ`, `مُدَرِّسٌ`, `طَالِبٌ`], ans: 0, exp: `Bentuk muannats dibentuk dengan menambahkan ta marbutah (ة) di akhir kata: طَالِبٌ menjadi طَالِبَةٌ.` },
+            { type: `mc`, q: `Apa arti kalimat: الْآنَ أَنَا فِي جَاكَرْتَا?`, opts: [`Sekarang saya di Jakarta`, `Saya berasal dari Jakarta`, `Jakarta adalah sekolah saya`], ans: 0, exp: `الْآنَ berarti "sekarang", أَنَا berarti "saya", dan فِي جَاكَرْتَا berarti "di Jakarta".` },
+            { type: `mc`, q: `Apa arti ungkapan salam: بِخَيْرٍ، الْحَمْدُ لِلَّهِ?`, opts: [`Baik, alhamdulillah`, `Sampai bertemu lagi`, `Senang berkenalan`], ans: 0, exp: `بِخَيْرٍ berarti "dalam keadaan baik" dan الْحَمْدُ لِلَّهِ adalah ucapan syukur "segala puji bagi Allah".` },
+            { type: `mc`, q: `Balasan yang tepat disertai sambutan selamat datang untuk السَّلَامُ عَلَيْكُمْ adalah …`, opts: [`وَعَلَيْكُمُ السَّلَامُ، أَهْلًا وَسَهْلًا!`, `تَشَرَّفْنَا`, `إِلَى اللِّقَاءِ`], ans: 0, exp: `وَعَلَيْكُمُ السَّلَامُ adalah balasan salam, dan أَهْلًا وَسَهْلًا berarti "selamat datang".` },
+            { type: `mc`, q: `Apa arti ungkapan perpisahan إِلَى اللِّقَاءِ?`, opts: [`Sampai bertemu lagi`, `Selamat pagi`, `Siapa namamu?`], ans: 0, exp: `إِلَى اللِّقَاءِ digunakan saat berpisah yang berarti "sampai bertemu lagi".` }
+          ],
+          [
+            { type: `mc`, q: `Lengkapi ucapan Sarah (siswi perempuan): أَنَا ______ أَيْضًا`, opts: [`طَالِبَةٌ`, `طَالِبٌ`, `مُدَرِّسٌ`], ans: 0, exp: `Karena Sarah adalah perempuan, ia menggunakan bentuk muannats طَالِبَةٌ.` },
+            { type: `order`, q: `Susun kata berikut menjadi kalimat yang benar: "Aku dari Bandung"`, words: [`بَنْدُونْغَ`, `أَنَا`, `مِنْ`], ans: [`أَنَا`, `مِنْ`, `بَنْدُونْغَ`], exp: `Susunan kalimat nominal yang tepat adalah subjek أَنَا diikuti kata depan مِنْ lalu nama kota بَنْدُونْغَ (berharakat fathah).` },
+            { type: `order`, q: `Susun kata berikut menjadi kalimat yang benar: "Makkah adalah kota yang indah"`, words: [`جَمِيلَةٌ`, `مَكَّةُ`, `مَدِينَةٌ`], ans: [`مَكَّةُ`, `مَدِينَةٌ`, `جَمِيلَةٌ`], exp: `Mubtada (مَكَّةُ) diikuti khabar (مَدِينَةٌ) lalu kata sifat muannats (جَمِيلَةٌ).` },
+            { type: `mc`, q: `Pilih kata ganti yang tepat untuk perempuan: ______ طَالِبَةٌ فِي الْجَامِعَةِ`, opts: [`أَنْتَ`, `أَنْتِ`, `هُوَ`], ans: 1, exp: `أَنْتِ digunakan untuk kamu perempuan, sesuai dengan kata طَالِبَةٌ.` },
+            { type: `audio`, q: `Dengarkan audio pelafalan berikut, lalu pilih teks Arab yang sesuai!`, audioText: `السَّلَامُ عَلَيْكُمْ`, hint: `As-salāmu 'alaikum`, opts: [`السَّلَامُ عَلَيْكُمْ`, `مَعَ السَّلَامَةِ`, `إِلَى اللِّقَاءِ`], ans: 0, exp: `Audio melafalkan السَّلَامُ عَلَيْكُمْ (salam pembuka dalam percakapan).` },
+            { type: `audio`, q: `Dengarkan audio pelafalan berikut, lalu pilih teks Arab yang sesuai!`, audioText: `أَنَا مِنْ مَكَّةَ`, hint: `Anā min Makkah`, opts: [`أَنَا مِنْ بَنْدُونْغَ`, `أَنَا مِنْ مَكَّةَ`, `أَنَا فِي جَاكَرْتَا`], ans: 1, exp: `Audio melafalkan أَنَا مِنْ مَكَّةَ yang berarti "Aku dari Makkah".` }
+          ],
+          [
+            { type: `mc`, q: `Ahmad berkata kepada Sarah: "مَا اسْمُكَ؟ أَنَا مِنْ مَكَّةِ، أَنْتِ طَالِبٌ". Perbaikan yang paling tepat adalah …`, opts: [`مَا اسْمُكِ؟ أَنَا مِنْ مَكَّةَ، أَنْتِ طَالِبَةٌ`, `مَا اسْمُكَ؟ أَنَا مِنْ مَكَّةَ، أَنْتِ طَالِبٌ`, `مَا اسْمُكِ؟ أَنَا مِنْ مَكَّةِ، أَنْتَ طَالِبَةٌ`], ans: 0, exp: `Kepada Sarah (pr) pakai اسْمُكِ dan طَالِبَةٌ, sedangkan مَكَّةَ setelah مِنْ berharakat fathah karena mamnu' min ash-sharf.` },
+            { type: `mc`, q: `Benarkah kalimat "أَنَا يَدْرُسُ اللُّغَةَ الْعَرَبِيَّةَ" untuk menyatakan "Saya belajar bahasa Arab"?`, opts: [`Salah — seharusnya أَنَا أَدْرُسُ اللُّغَةَ الْعَرَبِيَّةَ`, `Benar — karena يَدْرُسُ bisa untuk semua subjek`, `Salah — seharusnya أَنَا تَدْرُسُ`], ans: 0, exp: `Untuk subjek أَنَا, fi'il mudhari' harus diawali huruf أَ (أَدْرُسُ), bukan يَ.` },
+            { type: `mc`, q: `Benarkah kalimat "هُوَ مُدَرِّسَةٌ" menurut kaidah bahasa Arab?`, opts: [`Salah — seharusnya هُوَ مُدَرِّسٌ atau هِيَ مُدَرِّسَةٌ`, `Benar — karena profesi tidak dipengaruhi gender`, `Salah — seharusnya أَنْتَ مُدَرِّسَةٌ`], ans: 0, exp: `Dhamir هُوَ (dia lk) harus berpasangan dengan profesi mudzakkar مُدَرِّسٌ, atau gunakan هِيَ مُدَرِّسَةٌ.` },
+            { type: `mc`, q: `Berdasarkan bacaan قِصَّةُ أَحْمَدَ: "اَلْآنَ أَنَا فِي جَاكَرْتَا، أَنَا أَدْرُسُ اللُّغَةَ الْعَرَبِيَّةَ". Di manakah Ahmad sekarang dan apa yang dipelajarinya?`, opts: [`Di Jakarta, belajar bahasa Arab`, `Di Bandung, belajar bahasa Inggris`, `Di Makkah, belajar bahasa Arab`], ans: 0, exp: `Teks menyatakan Ahmad berasal dari Bandung, tetapi sekarang berada di Jakarta (فِي جَاكَرْتَا) dan belajar bahasa Arab.` },
+            { type: `mc`, q: `Berdasarkan bacaan قِصَّةُ أَحْمَدَ ("أَنَا أَيْضًا مُدَرِّسٌ"), apakah Ahmad juga seorang guru?`, opts: [`نَعَمْ، هُوَ مُدَرِّسٌ أَيْضًا (Ya, dia juga guru)`, `لَا، هُوَ طَالِبٌ فَقَطْ (Tidak, dia hanya siswa)`, `هِيَ مُدَرِّسَةٌ`], ans: 0, exp: `Pada kalimat kedelapan teks cerita disebutkan أَنَا أَيْضًا مُدَرِّسٌ (Aku juga seorang guru).` },
+            { type: `order`, q: `Susun terjemahan bahasa Arab untuk: "Aku dari Makkah, apakah kamu pelajar (lk)?"`, words: [`طَالِبٌ؟`, `أَنْتَ`, `مَكَّةَ،`, `أَنَا`, `هَلْ`, `مِنْ`], ans: [`أَنَا`, `مِنْ`, `مَكَّةَ،`, `هَلْ`, `أَنْتَ`, `طَالِبٌ؟`], exp: `Kalimat pernyataan أَنَا مِنْ مَكَّةَ diikuti pertanyaan ya/tidak هَلْ أَنْتَ طَالِبٌ؟.` }
+          ]
+        ]
+      },
+
+      usrati: {
+        id: `usrati`,
+        ar: `أُسْرَتِي`,
+        title: `Keluargaku`,
+        subtitle: `Anggota keluarga, profesi, kata ganti milik, dan isim isyarah`,
+        featured: false,
+        vocab: [
+          { ar: `أُسْرَةٌ / عَائِلَةٌ`, id: `Keluarga`, cat: `Anggota Keluarga` },
+          { ar: `أَفْرَادُ الْأُسْرَةِ`, id: `Anggota keluarga`, cat: `Anggota Keluarga` },
+          { ar: `أَبٌ`, id: `Ayah`, cat: `Anggota Keluarga` },
+          { ar: `أُمٌّ`, id: `Ibu`, cat: `Anggota Keluarga` },
+          { ar: `أَخٌ`, id: `Saudara laki-laki`, cat: `Anggota Keluarga` },
+          { ar: `أُخْتٌ`, id: `Saudara perempuan`, cat: `Anggota Keluarga` },
+          { ar: `جَدٌّ`, id: `Kakek`, cat: `Anggota Keluarga` },
+          { ar: `جَدَّةٌ`, id: `Nenek`, cat: `Anggota Keluarga` },
+          { ar: `مِهْنَةٌ`, id: `Profesi / pekerjaan`, cat: `Profesi & Status` },
+          { ar: `مُدَرِّسٌ`, id: `Guru (lk)`, cat: `Profesi & Status` },
+          { ar: `مُدَرِّسَةٌ`, id: `Guru (pr)`, cat: `Profesi & Status` },
+          { ar: `طَبِيبٌ`, id: `Dokter (lk)`, cat: `Profesi & Status` },
+          { ar: `طَبِيبَةٌ`, id: `Dokter (pr)`, cat: `Profesi & Status` },
+          { ar: `مُهَنْدِسٌ`, id: `Insinyur (lk)`, cat: `Profesi & Status` },
+          { ar: `مُهَنْدِسَةٌ`, id: `Insinyur (pr)`, cat: `Profesi & Status` },
+          { ar: `طَالِبٌ`, id: `Siswa / mahasiswa (lk)`, cat: `Profesi & Status` },
+          { ar: `طَالِبَةٌ`, id: `Siswi / mahasiswi (pr)`, cat: `Profesi & Status` },
+          { ar: `مَدْرَسَةٌ`, id: `Sekolah`, cat: `Tempat` },
+          { ar: `صَغِيرٌ / صَغِيرَةٌ`, id: `Kecil (lk / pr)`, cat: `Kata Sifat` },
+          { ar: `كَبِيرٌ / كَبِيرَةٌ`, id: `Besar (lk / pr)`, cat: `Kata Sifat` },
+          { ar: `لَطِيفٌ / لَطِيفَةٌ`, id: `Baik hati / ramah (lk / pr)`, cat: `Kata Sifat` },
+          { ar: `جَمِيلٌ / جَمِيلَةٌ`, id: `Indah / cantik (lk / pr)`, cat: `Kata Sifat` },
+          { ar: `هٰذَا`, id: `Ini (lk)`, cat: `Isim Isyarah` },
+          { ar: `هٰذِهِ`, id: `Ini (pr)`, cat: `Isim Isyarah` },
+          { ar: `هُوَ`, id: `Dia (lk)`, cat: `Dhamir` },
+          { ar: `هِيَ`, id: `Dia (pr)`, cat: `Dhamir` },
+          { ar: `عِنْدِي / لِي`, id: `Aku punya / milikku`, cat: `Kepemilikan` },
+          { ar: `اِسْمُهُ / اِسْمُهَا`, id: `Namanya (lk / pr)`, cat: `Kepemilikan` },
+          { ar: `مَنْ؟`, id: `Siapa?`, cat: `Kata Tanya` },
+          { ar: `هَلْ؟`, id: `Apakah?`, cat: `Kata Tanya` },
+          { ar: `كَمْ؟`, id: `Berapa?`, cat: `Kata Tanya` },
+          { ar: `نَعَمْ`, id: `Ya`, cat: `Ungkapan` },
+          { ar: `مَا شَاءَ اللهُ`, id: `Masya Allah (ungkapan kagum)`, cat: `Ungkapan` },
+          { ar: `شُكْرًا`, id: `Terima kasih`, cat: `Ungkapan` },
+          { ar: `أُحِبُّ`, id: `Saya menyukai / mencintai`, cat: `Kata Kerja` },
+          { ar: `كَثِيرًا`, id: `Sangat / banyak`, cat: `Keterangan` }
+        ],
+        hiwar: [
+          { side: `a`, name: `عَلِيٌّ (Ali)`, ar: `يَا فَاطِمَةُ، هٰذِهِ أُسْرَتِي`, id: `Wahai Fatimah, ini keluargaku` },
+          { side: `b`, name: `فَاطِمَةُ (Fatimah)`, ar: `مَا شَاءَ اللهُ! مَنْ هٰذَا؟`, id: `Masya Allah! Siapa ini?` },
+          { side: `a`, name: `عَلِيٌّ (Ali)`, ar: `هٰذَا أَبِي، اِسْمُهُ أَحْمَدُ، هُوَ مُدَرِّسٌ`, id: `Ini ayahku, namanya Ahmad, dia seorang guru` },
+          { side: `b`, name: `فَاطِمَةُ (Fatimah)`, ar: `وَمَنْ هٰذِهِ؟`, id: `Dan siapa ini?` },
+          { side: `a`, name: `عَلِيٌّ (Ali)`, ar: `هٰذِهِ أُمِّي، اِسْمُهَا مَرْيَمُ، هِيَ مُدَرِّسَةٌ`, id: `Ini ibuku, namanya Maryam, dia seorang guru perempuan` },
+          { side: `b`, name: `فَاطِمَةُ (Fatimah)`, ar: `هَلْ عِنْدَكَ أَخٌ؟`, id: `Apakah kamu punya saudara laki-laki?` },
+          { side: `a`, name: `عَلِيٌّ (Ali)`, ar: `نَعَمْ، عِنْدِي أَخٌ وَأُخْتٌ، أَخِي صَغِيرٌ وَأُخْتِي كَبِيرَةٌ، هِيَ مُهَنْدِسَةٌ، وَهٰذِهِ أُسْرَتُكِ؟`, id: `Ya, aku punya saudara laki-laki dan saudara perempuan, saudara laki-lakiku kecil dan saudara perempuanku besar, dia seorang insinyur perempuan, dan apakah ini keluargamu?` },
+          { side: `b`, name: `فَاطِمَةُ (Fatimah)`, ar: `نَعَمْ، هٰذَا أَبِي، هُوَ مُهَنْدِسٌ، وَهٰذِهِ أُمِّي، هِيَ طَبِيبَةٌ`, id: `Ya, ini ayahku, dia seorang insinyur, dan ini ibuku, dia seorang dokter perempuan` },
+          { side: `a`, name: `عَلِيٌّ (Ali)`, ar: `وَمَنْ هٰذَا؟`, id: `Dan siapa ini?` },
+          { side: `b`, name: `فَاطِمَةُ (Fatimah)`, ar: `هٰذَا أَخِي، اِسْمُهُ يُوسُفُ، هُوَ طَبِيبٌ وَهُوَ لَطِيفٌ`, id: `Ini saudara laki-lakiku, namanya Yusuf, dia seorang dokter dan dia baik hati` },
+          { side: `a`, name: `عَلِيٌّ (Ali)`, ar: `مَا شَاءَ اللهُ، أُسْرَتُكِ جَمِيلَةٌ`, id: `Masya Allah, keluargamu indah` },
+          { side: `b`, name: `فَاطِمَةُ (Fatimah)`, ar: `شُكْرًا`, id: `Terima kasih` }
+        ],
+        storyTitleAr: `عَائِلَةُ أَحْمَدَ`,
+        storyTitleId: `Keluarga Ahmad`,
+        story: [
+          { ar: `اِسْمِي أَحْمَدُ`, id: `Namaku Ahmad` },
+          { ar: `أَنَا طَالِبٌ فِي الْمَدْرَسَةِ`, id: `Aku seorang siswa di sekolah` },
+          { ar: `أُسْرَتِي صَغِيرَةٌ`, id: `Keluargaku kecil` },
+          { ar: `أَبِي طَبِيبٌ، وَأُمِّي مُدَرِّسَةٌ`, id: `Ayahku seorang dokter, dan ibuku seorang guru perempuan` },
+          { ar: `لِي أَخٌ وَأُخْتٌ`, id: `Aku memiliki seorang saudara laki-laki dan seorang saudara perempuan` },
+          { ar: `أَخِي طَالِبٌ، وَأُخْتِي طَالِبَةٌ`, id: `Saudara laki-lakiku seorang siswa, dan saudara perempuanku seorang siswi` },
+          { ar: `أُحِبُّ أُسْرَتِي كَثِيرًا`, id: `Aku sangat menyayangi keluargaku` }
+        ],
+        kaidah: [
+          { title: `Isim Isyarah (هٰذَا / هٰذِهِ)`, desc: `هٰذَا (ini) digunakan untuk laki-laki (mudzakkar), sedangkan هٰذِهِ (ini) untuk perempuan (muannats).`, ex: `هٰذَا أَبِي، هٰذِهِ أُمِّي` },
+          { title: `Kata Ganti (هُوَ / هِيَ)`, desc: `هُوَ (dia) untuk laki-laki dan هِيَ (dia) untuk perempuan.`, ex: `هُوَ مُدَرِّسٌ، هِيَ طَبِيبَةٌ` },
+          { title: `Kata Ganti Milik`, desc: `Akhiran ـيِ (-ku), ـكَ / ـكِ (-mu), dan ـهُ / ـهَا (-nya) menunjukkan kepemilikan atau hubungan.`, ex: `أَخِي، أُسْرَتُكِ، اِسْمُهُ، اِسْمُهَا` },
+          { title: `Kesesuaian Jenis (Mudzakkar & Muannats)`, desc: `Profesi dan kata sifat mengikuti jenis kelamin orangnya (biasanya ditambah ـةٌ untuk perempuan). Catatan: tidak semua kata muannats berakhiran ة, seperti أُمٌّ dan أُخْتٌ.`, ex: `أَخِي صَغِيرٌ، أُخْتِي كَبِيرَةٌ` },
+          { title: `Kepemilikan (عِنْدِي / لِي)`, desc: `Dipakai untuk menyatakan kepemilikan ("aku punya"), dengan bentuk tanya هَلْ عِنْدَكَ (lk) atau هَلْ عِنْدَكِ (pr).`, ex: `عِنْدِي أَخٌ وَأُخْتٌ / هَلْ عِنْدَكَ أَخٌ؟` }
+        ],
+        quiz: [
+          [
+            { type: `mc`, q: `Apa arti kata أَبٌ?`, opts: [`Ayah`, `Ibu`, `Saudara laki-laki`, `Kakek`], ans: 0, exp: `أَبٌ berarti ayah. Jika ditambah akhiran milik menjadi أَبِي (ayahku).` },
+            { type: `mc`, q: `Apa arti kata أُخْتٌ?`, opts: [`Saudara laki-laki`, `Saudara perempuan`, `Nenek`, `Ibu`], ans: 1, exp: `أُخْتٌ berarti saudara perempuan, sedangkan أَخٌ berarti saudara laki-laki.` },
+            { type: `mc`, q: `Benar atau Salah: Kata جَدٌّ berarti nenek.`, opts: [`Salah — جَدٌّ berarti kakek`, `Benar — جَدٌّ berarti nenek`], ans: 0, exp: `جَدٌّ berarti kakek (mudzakkar), sedangkan nenek adalah جَدَّةٌ.` },
+            { type: `mc`, q: `Lengkapi kalimat berikut (Ini ibuku): هٰذِهِ ______`, opts: [`أَبِي`, `أُمِّي`, `أَخِي`], ans: 1, exp: `Isim isyarah هٰذِهِ dipakai untuk kata muannats, sehingga pasangan yang tepat adalah أُمِّي (ibuku).` },
+            { type: `mc`, q: `Termasuk jenis apakah kata أُخْتٌ dalam bahasa Arab?`, opts: [`Muannats (perempuan)`, `Mudzakkar (laki-laki)`], ans: 0, exp: `Meskipun tidak berakhiran ta marbutah (ة), أُخْتٌ (saudara perempuan) dan أُمٌّ (ibu) termasuk kata muannats secara makna.` },
+            { type: `order`, q: `Susun kata berikut menjadi kalimat yang benar: "Ini ibuku"`, words: [`أُمِّي`, `هٰذِهِ`], ans: [`هٰذِهِ`, `أُمِّي`], exp: `Kata tunjuk هٰذِهِ berada di awal kalimat sebelum kata benda أُمِّي.` }
+          ],
+          [
+            { type: `order`, q: `Susun kata berikut menjadi kalimat yang benar: "Ayahku seorang dokter"`, words: [`طَبِيبٌ`, `أَبِي`], ans: [`أَبِي`, `طَبِيبٌ`], exp: `Subjek أَبِي diikuti predikat profesi mudzakkar طَبِيبٌ.` },
+            { type: `mc`, q: `Lengkapi kalimat (Ibuku seorang guru perempuan): أُمِّي ______`, opts: [`مُدَرِّسٌ`, `مُدَرِّسَةٌ`, `طَالِبٌ`], ans: 1, exp: `Subjek أُمِّي adalah perempuan, maka profesinya wajib berbentuk muannats: مُدَرِّسَةٌ.` },
+            { type: `mc`, q: `Benar atau Salah: "هٰذِهِ أَخِي" adalah kalimat yang tepat untuk memperkenalkan saudara laki-laki.`, opts: [`Salah — seharusnya هٰذَا أَخِي`, `Benar — هٰذِهِ cocok untuk أَخِي`], ans: 0, exp: `أَخِي (saudara laki-lakiku) adalah mudzakkar, sehingga harus menggunakan isim isyarah هٰذَا.` },
+            { type: `mc`, q: `Apa arti kalimat أَبِي مُهَنْدِسٌ?`, opts: [`Ayahku seorang insinyur`, `Ibuku seorang dokter`, `Saudaraku seorang guru`], ans: 0, exp: `أَبِي berarti ayahku dan مُهَنْدِسٌ berarti insinyur (laki-laki).` },
+            { type: `mc`, q: `Manakah perbaikan yang tepat untuk kalimat yang salah: أَخِي طَالِبَةٌ?`, opts: [`أَخِي طَالِبٌ`, `هٰذِهِ أَخِي`, `أُخْتِي طَالِبٌ`], ans: 0, exp: `أَخِي (saudara laki-laki) harus berpasangan dengan طَالِبٌ (siswa laki-laki), bukan طَالِبَةٌ.` },
+            { type: `audio`, q: `Dengarkan audio berikut, lalu pilih kalimat Arab yang sesuai!`, audioText: `أُسْرَتِي صَغِيرَةٌ`, hint: `Usratī ṣaghīratun`, opts: [`أُسْرَتِي صَغِيرَةٌ`, `أُسْرَتُكِ جَمِيلَةٌ`, `أُحِبُّ أُسْرَتِي كَثِيرًا`], ans: 0, exp: `Audio melafalkan أُسْرَتِي صَغِيرَةٌ yang berarti "Keluargaku kecil".` }
+          ],
+          [
+            { type: `mc`, q: `Ahmad menerjemahkan "Saudara laki-lakiku adalah seorang dokter" menjadi أَخِي مُهَنْدِسٌ. Apakah terjemahan Ahmad sudah benar?`, opts: [`Salah, karena مُهَنْدِسٌ berarti insinyur, bukan dokter`, `Benar, karena أَخِي berarti saudara laki-lakiku`, `Salah, karena أَخِي harus diganti أُخْتِي`], ans: 0, exp: `Profesi dokter adalah طَبِيبٌ (seharusnya أَخِي طَبِيبٌ), sedangkan مُهَنْدِسٌ berarti insinyur.` },
+            { type: `mc`, q: `Perhatikan rangkaian kalimat: "هٰذِهِ أُمِّي، أُمِّي مُدَرِّسٌ، وَهٰذَا أَبِي، أَبِي طَبِيبٌ". Bagian manakah yang perlu diperbaiki?`, opts: [`أُمِّي مُدَرِّسٌ`, `هٰذِهِ أُمِّي`, `وَهٰذَا أَبِي`], ans: 0, exp: `أُمِّي (ibuku) adalah perempuan, sehingga kata profesinya harus مُدَرِّسَةٌ, bukan مُدَرِّسٌ.` },
+            { type: `mc`, q: `Tentukan penilaian kaidah yang benar untuk kalimat "هٰذَا أُمِّي":`, opts: [`Salah — أُمِّي adalah muannats sehingga harus memakai هٰذِهِ`, `Benar — أُمِّي tidak diakhiri ta marbutah sehingga memakai هٰذَا`], ans: 0, exp: `Meski tidak berakhiran ة, kata أُمِّي berjenis muannats secara makna sehingga wajib menggunakan هٰذِهِ.` },
+            { type: `mc`, q: `Berdasarkan bacaan عَائِلَةُ أَحْمَدَ, apa profesi ayah dan ibu Ahmad?`, opts: [`Ayahnya dokter (طَبِيبٌ) dan ibunya guru (مُدَرِّسَةٌ)`, `Ayahnya insinyur dan ibunya dokter`, `Ayahnya guru dan ibunya siswi`], ans: 0, exp: `Dalam teks tertulis: أَبِي طَبِيبٌ، وَأُمِّي مُدَرِّسَةٌ (Ayahku dokter, ibuku guru).` },
+            { type: `mc`, q: `Manakah kalimat yang benar untuk menyatakan "Ibuku seorang guru perempuan"?`, opts: [`أُمِّي مُدَرِّسٌ`, `أُمِّي مُدَرِّسَةٌ`, `أَبِي مُدَرِّسَةٌ`], ans: 1, exp: `أُمِّي (ibuku) + مُدَرِّسَةٌ (guru perempuan) memenuhi kesesuaian gender muannats.` },
+            { type: `order`, q: `Susun terjemahan bahasa Arab untuk: "Saudara laki-lakiku siswa dan saudara perempuanku siswi"`, words: [`طَالِبَةٌ`, `أَخِي`, `وَأُخْتِي`, `طَالِبٌ`], ans: [`أَخِي`, `طَالِبٌ`, `وَأُخْتِي`, `طَالِبَةٌ`], exp: `أَخِي berpasangan dengan طَالِبٌ (lk), dan وَأُخْتِي berpasangan dengan طَالِبَةٌ (pr).` }
+          ]
+        ]
+      },
+
+      madrasati: {
+        id: `madrasati`,
+        ar: `مَدْرَسَتِي`,
+        title: `Sekolahku`,
+        subtitle: `Lingkungan sekolah, benda kelas, kata sifat, dan letak benda`,
+        featured: false,
+        vocab: [
+          { ar: `مَدْرَسَةٌ`, id: `Sekolah`, cat: `Tempat` },
+          { ar: `فَصْلٌ (ج: فُصُولٌ)`, id: `Kelas / ruang kelas (jamak: kelas-kelas)`, cat: `Tempat` },
+          { ar: `مَكْتَبَةٌ`, id: `Perpustakaan`, cat: `Tempat` },
+          { ar: `كِتَابٌ`, id: `Buku`, cat: `Benda Sekolah` },
+          { ar: `قَلَمٌ`, id: `Pena`, cat: `Benda Sekolah` },
+          { ar: `حَقِيبَةٌ`, id: `Tas`, cat: `Benda Sekolah` },
+          { ar: `مَكْتَبٌ`, id: `Meja`, cat: `Benda Sekolah` },
+          { ar: `كُرْسِيٌّ`, id: `Kursi`, cat: `Benda Sekolah` },
+          { ar: `سَبُّورَةٌ`, id: `Papan tulis`, cat: `Benda Sekolah` },
+          { ar: `صَفٌّ (الصَّفُّ الْعَاشِرُ)`, id: `Tingkat kelas (kelas sepuluh)`, cat: `Lingkungan Sekolah` },
+          { ar: `مُعَلِّمٌ / مُعَلِّمَةٌ (مُدَرِّسٌ / مُدَرِّسَةٌ)`, id: `Guru (lk / pr)`, cat: `Orang di Sekolah` },
+          { ar: `نَظِيفٌ / نَظِيفَةٌ`, id: `Bersih (lk / pr)`, cat: `Kata Sifat` },
+          { ar: `جَدِيدٌ / جَدِيدَةٌ`, id: `Baru (lk / pr)`, cat: `Kata Sifat` },
+          { ar: `نَشِيطٌ / نَشِيطَةٌ`, id: `Aktif / rajin (lk / pr)`, cat: `Kata Sifat` },
+          { ar: `وَاسِعٌ / وَاسِعَةٌ`, id: `Luas (lk / pr)`, cat: `Kata Sifat` },
+          { ar: `مُنَظَّمٌ / مُنَظَّمَةٌ`, id: `Rapi / tertata (lk / pr)`, cat: `Kata Sifat` },
+          { ar: `سَعِيدٌ / سَعِيدَةٌ`, id: `Senang / bahagia (lk / pr)`, cat: `Kata Sifat` },
+          { ar: `كَبِيرٌ / كَبِيرَةٌ`, id: `Besar (lk / pr)`, cat: `Kata Sifat` },
+          { ar: `جَمِيلٌ / جَمِيلَةٌ`, id: `Indah / bagus (lk / pr)`, cat: `Kata Sifat` },
+          { ar: `لَطِيفٌ / لَطِيفَةٌ`, id: `Ramah / baik hati (lk / pr)`, cat: `Kata Sifat` },
+          { ar: `مَا؟ / مَاذَا؟`, id: `Apa? (untuk benda atau hal)`, cat: `Kata Tanya` },
+          { ar: `أَيْنَ؟`, id: `Di mana?`, cat: `Kata Tanya` },
+          { ar: `لِمَاذَا؟`, id: `Mengapa?`, cat: `Kata Tanya` },
+          { ar: `فِي`, id: `Di / di dalam`, cat: `Kata Depan` },
+          { ar: `عَلَى`, id: `Di atas`, cat: `Kata Depan` },
+          { ar: `تَدْرُسُ`, id: `Kamu (lk) / dia (pr) belajar`, cat: `Kata Kerja` },
+          { ar: `يُوجَدُ`, id: `Ada / terdapat`, cat: `Kata Kerja` },
+          { ar: `لِأَنَّ`, id: `Karena`, cat: `Penghubung` }
+        ],
+        hiwar: [
+          { side: `a`, name: `عَلِيٌّ (Ali)`, ar: `يَا فَاطِمَةُ، هٰذِهِ مَدْرَسَتِي`, id: `Wahai Fatimah, ini sekolahku` },
+          { side: `b`, name: `فَاطِمَةُ (Fatimah)`, ar: `مَا شَاءَ اللهُ! مَدْرَسَتُكَ جَمِيلَةٌ، وَمَا هٰذَا؟`, id: `Masya Allah! Sekolahmu indah, dan apa ini?` },
+          { side: `a`, name: `عَلِيٌّ (Ali)`, ar: `هٰذَا فَصْلِي`, id: `Ini kelasku` },
+          { side: `b`, name: `فَاطِمَةُ (Fatimah)`, ar: `هَلْ فَصْلُكَ كَبِيرٌ؟`, id: `Apakah kelasmu besar?` },
+          { side: `a`, name: `عَلِيٌّ (Ali)`, ar: `نَعَمْ، فَصْلِي كَبِيرٌ وَنَظِيفٌ`, id: `Ya, kelasku besar dan bersih` },
+          { side: `b`, name: `فَاطِمَةُ (Fatimah)`, ar: `مَنْ هٰذِهِ؟`, id: `Siapa ini?` },
+          { side: `a`, name: `عَلِيٌّ (Ali)`, ar: `هٰذِهِ مُدَرِّسَتِي، اِسْمُهَا خَدِيجَةُ، هِيَ لَطِيفَةٌ`, id: `Ini guru perempuanku, namanya Khadijah, dia ramah dan baik hati` },
+          { side: `b`, name: `فَاطِمَةُ (Fatimah)`, ar: `أَيْنَ كِتَابُكَ؟`, id: `Di mana bukumu?` },
+          { side: `a`, name: `عَلِيٌّ (Ali)`, ar: `كِتَابِي فِي الْحَقِيبَةِ`, id: `Bukuku di dalam tas` },
+          { side: `b`, name: `فَاطِمَةُ (Fatimah)`, ar: `وَأَيْنَ قَلَمُكَ؟`, id: `Dan di mana penamu?` },
+          { side: `a`, name: `عَلِيٌّ (Ali)`, ar: `قَلَمِي عَلَى الْمَكْتَبِ`, id: `Penaku di atas meja` }
+        ],
+        storyTitleAr: `مَدْرَسَتِي الْجَمِيلَةُ`,
+        storyTitleId: `Sekolahku yang Indah`,
+        story: [
+          { ar: `اِسْمِي سَارَةُ`, id: `Namaku Sarah` },
+          { ar: `أَنَا طَالِبَةٌ فِي الصَّفِّ الْعَاشِرِ`, id: `Aku seorang siswi di kelas sepuluh` },
+          { ar: `أَدْرُسُ فِي مَدْرَسَةٍ كَبِيرَةٍ وَجَمِيلَةٍ`, id: `Aku belajar di sebuah sekolah yang besar dan indah` },
+          { ar: `فِي مَدْرَسَتِي فُصُولٌ كَثِيرَةٌ وَمَكْتَبَةٌ وَاسِعَةٌ`, id: `Di sekolahku ada banyak kelas dan perpustakaan yang luas` },
+          { ar: `فَصْلِي نَظِيفٌ وَمُنَظَّمٌ`, id: `Kelasku bersih dan tertata rapi` },
+          { ar: `أُحِبُّ مُعَلِّمَتِي لِأَنَّهَا لَطِيفَةٌ وَنَشِيطَةٌ`, id: `Aku menyukai guru perempuanku karena ia ramah dan aktif` },
+          { ar: `أَنَا سَعِيدَةٌ فِي مَدْرَسَتِي`, id: `Aku merasa senang di sekolahku` }
+        ],
+        kaidah: [
+          { title: `مَا dan مَنْ`, desc: `مَنْ digunakan untuk menanyakan orang, sedangkan مَا menanyakan benda.`, ex: `مَا هٰذَا؟ / مَنْ هٰذِهِ؟` },
+          { title: `هَلْ (Apakah)`, desc: `Digunakan untuk pertanyaan ya atau tidak tentang sifat atau keadaan benda/tempat.`, ex: `هَلْ فَصْلُكَ كَبِيرٌ؟ نَعَمْ` },
+          { title: `أَيْنَ (Di mana)`, desc: `Digunakan untuk menanyakan letak atau posisi benda maupun orang.`, ex: `أَيْنَ كِتَابُكَ؟` },
+          { title: `فِي dan عَلَى`, desc: `فِي berarti di dalam dan عَلَى berarti di atas. Kata benda sesudahnya berharakat akhir kasrah.`, ex: `فِي الْحَقِيبَةِ، عَلَى الْمَكْتَبِ، فِي الْمَدْرَسَةِ` },
+          { title: `Ta Marbutah + Kata Ganti Milik`, desc: `Huruf ة berubah menjadi ت terbuka saat disambung dengan kata ganti milik seperti ـيِ atau ـكَ.`, ex: `مَدْرَسَةٌ ← مَدْرَسَتِي ، مُدَرِّسَةٌ ← مُدَرِّسَتِي` }
+        ],
+        quiz: [
+          [
+            { type: `mc`, q: `Apa arti kata سَبُّورَةٌ?`, opts: [`Papan tulis`, `Pensil`, `Penghapus`, `Pintu`], ans: 0, exp: `سَبُّورَةٌ berarti papan tulis di ruang kelas.` },
+            { type: `mc`, q: `Apa arti kata حَقِيبَةٌ?`, opts: [`Tas`, `Meja`, `Kursi`, `Buku`], ans: 0, exp: `حَقِيبَةٌ berarti tas (berjenis muannats karena berakhiran ة).` },
+            { type: `mc`, q: `Benar atau Salah: Kata مَدْرَسَةٌ berarti rumah sakit.`, opts: [`Salah — مَدْرَسَةٌ berarti sekolah`, `Benar — مَدْرَسَةٌ berarti rumah sakit`], ans: 0, exp: `مَدْرَسَةٌ berarti sekolah. Sedangkan perpustakaan adalah مَكْتَبَةٌ.` },
+            { type: `mc`, q: `Benda di dalam kelas yang digunakan untuk duduk adalah …`, opts: [`كُرْسِيٌّ`, `قَلَمٌ`, `بَابٌ`], ans: 0, exp: `كُرْسِيٌّ adalah kursi, sedangkan قَلَمٌ pena dan بَابٌ pintu.` },
+            { type: `mc`, q: `Lengkapi kalimat (Ini tas): هٰذِهِ ______`, opts: [`كِتَابٌ`, `حَقِيبَةٌ`, `قَلَمٌ`], ans: 1, exp: `هٰذِهِ digunakan untuk muannats, sehingga pasangan yang tepat adalah حَقِيبَةٌ.` },
+            { type: `order`, q: `Susun kata berikut menjadi kalimat yang benar: "Ini tas yang baru"`, words: [`جَدِيدَةٌ`, `هٰذِهِ`, `حَقِيبَةٌ`], ans: [`هٰذِهِ`, `حَقِيبَةٌ`, `جَدِيدَةٌ`], exp: `Dimulai isim isyarah هٰذِهِ, lalu benda حَقِيبَةٌ, dan kata sifat muannats جَدِيدَةٌ.` }
+          ],
+          [
+            { type: `mc`, q: `Lengkapi kalimat dengan kata benda yang tepat: هٰذِهِ ______ كَبِيرَةٌ`, opts: [`فَصْلٌ`, `مَدْرَسَةٌ`, `قَلَمٌ`], ans: 1, exp: `Karena memakai هٰذِهِ dan كَبِيرَةٌ (keduanya muannats), kata bendanya harus muannats: مَدْرَسَةٌ.` },
+            { type: `order`, q: `Susun kata berikut menjadi kalimat yang benar: "Kelas itu bersih"`, words: [`نَظِيفٌ`, `الْفَصْلُ`], ans: [`الْفَصْلُ`, `نَظِيفٌ`], exp: `Subjek الْفَصْلُ (mudzakkar) diikuti predikat sifat نَظِيفٌ (mudzakkar).` },
+            { type: `mc`, q: `Benar atau Salah: "الْفَصْلُ نَظِيفَةٌ" adalah kalimat yang tepat.`, opts: [`Salah — seharusnya الْفَصْلُ نَظِيفٌ`, `Benar — الْفَصْلُ cocok dengan نَظِيفَةٌ`], ans: 0, exp: `الْفَصْلُ berjenis mudzakkar, maka kata sifatnya harus mudzakkar (نَظِيفٌ), bukan نَظِيفَةٌ.` },
+            { type: `mc`, q: `Apa arti kalimat الْمُعَلِّمَةُ نَشِيطَةٌ?`, opts: [`Guru perempuan itu aktif`, `Sekolah itu besar`, `Buku itu baru`], ans: 0, exp: `الْمُعَلِّمَةُ berarti guru perempuan dan نَشِيطَةٌ berarti aktif/rajin.` },
+            { type: `mc`, q: `Manakah perbaikan yang benar untuk kalimat salah "هٰذَا حَقِيبَةٌ"?`, opts: [`هٰذِهِ حَقِيبَةٌ`, `هٰذَا حَقِيبٌ`, `هٰذِهِ كِتَابٌ`], ans: 0, exp: `حَقِيبَةٌ adalah kata muannats (berakhiran ة), jadi harus menggunakan isim isyarah هٰذِهِ.` },
+            { type: `audio`, q: `Dengarkan audio pelafalan berikut, lalu pilih kalimat Arab yang sesuai!`, audioText: `كِتَابِي فِي الْحَقِيبَةِ`, hint: `Kitābī fil-ḥaqībati`, opts: [`كِتَابِي فِي الْحَقِيبَةِ`, `قَلَمِي عَلَى الْمَكْتَبِ`, `هٰذَا فَصْلِي`], ans: 0, exp: `Audio melafalkan كِتَابِي فِي الْحَقِيبَةِ (Bukuku di dalam tas).` }
+          ],
+          [
+            { type: `mc`, q: `Sara mengatakan "Ini perpustakaan yang besar" dengan هٰذَا مَكْتَبَةٌ كَبِيرٌ. Apakah kalimat Sara benar?`, opts: [`Salah — مَكْتَبَةٌ muannats sehingga harus memakai هٰذِهِ dan كَبِيرَةٌ`, `Benar — semua benda memakai هٰذَا`, `Salah — karena مَكْتَبَةٌ berarti sekolah`], ans: 0, exp: `مَكْتَبَةٌ (perpustakaan) berakhiran ة (muannats), sehingga wajib memakai هٰذِهِ مَكْتَبَةٌ كَبِيرَةٌ.` },
+            { type: `mc`, q: `Perhatikan rangkaian kalimat: "هٰذِهِ مَدْرَسَتِي، الْمَدْرَسَةُ كَبِيرَةٌ، الْفَصْلُ نَظِيفَةٌ، الْمُعَلِّمَةُ نَشِيطَةٌ". Kalimat manakah yang mengandung kesalahan?`, opts: [`الْفَصْلُ نَظِيفَةٌ`, `هٰذِهِ مَدْرَسَتِي`, `الْمَدْرَسَةُ كَبِيرَةٌ`], ans: 0, exp: `الْفَصْلُ adalah mudzakkar, seharusnya menggunakan sifat mudzakkar نَظِيفٌ (الْفَصْلُ نَظِيفٌ).` },
+            { type: `mc`, q: `Benarkah kalimat "الْكُرْسِيُّ جَدِيدٌ" menurut kaidah bahasa Arab?`, opts: [`Benar — الْكُرْسِيُّ dan جَدِيدٌ sama-sama mudzakkar`, `Salah — seharusnya الْكُرْسِيُّ جَدِيدَةٌ`], ans: 0, exp: `الْكُرْسِيُّ (kursi) adalah mudzakkar dan sifatnya جَدِيدٌ juga mudzakkar, jadi kalimatnya tepat.` },
+            { type: `mc`, q: `Berdasarkan teks مَدْرَسَتِي الْجَمِيلَةُ, mengapa Sarah menyukai guru perempuannya (لِمَاذَا تُحِبُّ سَارَةُ مُعَلِّمَتَهَا؟)?`, opts: [`Karena gurunya ramah dan aktif (لَطِيفَةٌ وَنَشِيطَةٌ)`, `Karena kelasnya sangat luas`, `Karena sekolahnya baru`], ans: 0, exp: `Dalam bacaan tertulis: أُحِبُّ مُعَلِّمَتِي لِأَنَّهَا لَطِيفَةٌ وَنَشِيطَةٌ.` },
+            { type: `mc`, q: `Manakah kalimat yang benar untuk menyatakan "Tas itu baru"?`, opts: [`الْحَقِيبَةُ جَدِيدٌ`, `الْحَقِيبَةُ جَدِيدَةٌ`, `الْحَقِيبَةُ جَدِيدُونَ`], ans: 1, exp: `الْحَقِيبَةُ adalah muannats tunggal, sehingga kata sifat yang tepat adalah جَدِيدَةٌ.` },
+            { type: `order`, q: `Susun terjemahan bahasa Arab untuk: "Sekolahku besar dan indah"`, words: [`وَجَمِيلَةٌ`, `مَدْرَسَتِي`, `كَبِيرَةٌ`], ans: [`مَدْرَسَتِي`, `كَبِيرَةٌ`, `وَجَمِيلَةٌ`], exp: `Kata مَدْرَسَتِي (ة berubah jadi ت saat ditambah ـيِ) bersifat muannats, diikuti كَبِيرَةٌ وَجَمِيلَةٌ.` }
+          ]
+        ]
+      }
+    };
+
+    const THEME_ORDER = [`taaruf`, `usrati`, `madrasati`];
+    const LEVEL_NAMES = [`Dasar`, `Menengah`, `Analitis`];
+
+    /* ===== STATE APLIKASI (PERSISTEN VIA notebookAppApi) ===== */
+    let appState = {
+      pin: DEFAULT_PIN,
+      activeUserKey: null,
+      activeView: `welcome`,
+      activeThemeId: `taaruf`,
+      activeTab: `Mufradat`,
+      sound: true,
+      students: {},
+      feedback: []
+    };
+
+    let welcomeRole = `student`;
+    let vocabQuery = ``;
+    let vocabCat = `Semua`;
+    let vocabMode = `grid`;
+    let focusIndex = 0;
+    let focusFlipped = false;
+    let hideTranslation = false;
+    let readingIndex = -1;
+    let quizSession = null;
+    let teacherFilter = ``;
+    let speechSeqTimer = null;
+
+    /* ===== UTILITAS ===== */
+    function esc(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function stripHarakat(str) {
+      return String(str).toLowerCase().replace(/[\u064B-\u065F\u0670]/g, ``);
+    }
+
+    function showToast(msg, isError) {
+      const region = document.getElementById(`toast-region`);
+      if (!region) return;
+      const el = document.createElement(`div`);
+      el.className = isError ? `toast is-error` : `toast`;
+      el.setAttribute(`role`, isError ? `alert` : `status`);
+      el.textContent = msg;
+      region.appendChild(el);
+      setTimeout(function () {
+        if (el.parentNode) el.parentNode.removeChild(el);
+      }, 3200);
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        showToast(`Gagal menyimpan progres ke sesi aplikasi.`, true);
+      }
+    }
+
+    function currentStudent() {
+      if (!appState.activeUserKey) return null;
+      return appState.students[appState.activeUserKey] || null;
+    }
+
+    function ensureStudentProgress(st) {
+      if (!st.progress) st.progress = {};
+      THEME_ORDER.forEach(function (tid) {
+        if (!st.progress[tid]) {
+          st.progress[tid] = { stars: [0, 0, 0], score: [0, 0, 0] };
+        }
+      });
+      if (!st.masteredVocab) st.masteredVocab = {};
+      if (!st.miss) st.miss = {};
+      if (typeof st.tries !== `number`) st.tries = 0;
+      return st;
+    }
+
+    function themeStars(st, tid) {
+      const p = st.progress[tid];
+      if (!p) return 0;
+      return p.stars.reduce(function (a, b) { return a + b; }, 0);
+    }
+
+    function totalStudentStars(st) {
+      return THEME_ORDER.reduce(function (sum, tid) {
+        return sum + themeStars(st, tid);
+      }, 0);
+    }
+
+    function completedLevelsCount(st) {
+      let count = 0;
+      THEME_ORDER.forEach(function (tid) {
+        count += st.progress[tid].stars.filter(function (x) { return x > 0; }).length;
+      });
+      return count;
+    }
+
+    /* ===== AUDIO PELAFALAN (WEB SPEECH API) ===== */
+    function stopSpeechSequence() {
+      if (speechSeqTimer) {
+        clearTimeout(speechSeqTimer);
+        speechSeqTimer = null;
+      }
+      readingIndex = -1;
+      if (window.speechSynthesis) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+
+    function speakText(text) {
+      if (!appState.sound) {
+        showToast(`Suara sedang dimatikan. Aktifkan tombol suara di atas.`, false);
+        return;
+      }
+      if (!window.speechSynthesis) {
+        showToast(`Audio pelafalan tidak didukung peramban ini.`, true);
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = `ar-SA`;
+        u.rate = 0.85;
+        const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+        const arVoice = voices.find(function (v) { return v.lang && v.lang.toLowerCase().startsWith(`ar`); });
+        if (arVoice) u.voice = arVoice;
+        window.speechSynthesis.speak(u);
+      } catch (e) {
+        showToast(`Pemutar suara tidak tersedia pada perangkat ini.`, true);
+      }
+    }
+
+    function speakAttr(encoded) {
+      speakText(decodeURIComponent(encoded));
+    }
+
+    function playSequence(items, index) {
+      if (!appState.sound) {
+        showToast(`Aktifkan suara terlebih dahulu untuk memutar bacaan.`, false);
+        return;
+      }
+      if (index >= items.length) {
+        readingIndex = -1;
+        renderMain();
+        return;
+      }
+      readingIndex = index;
+      renderMain();
+      const text = items[index].ar;
+      if (window.speechSynthesis) {
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = `ar-SA`;
+          u.rate = 0.85;
+          const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+          const arVoice = voices.find(function (v) { return v.lang && v.lang.toLowerCase().startsWith(`ar`); });
+          if (arVoice) u.voice = arVoice;
+          let advanced = false;
+          function advance() {
+            if (advanced) return;
+            advanced = true;
+            if (readingIndex === index) {
+              speechSeqTimer = setTimeout(function () {
+                playSequence(items, index + 1);
+              }, 350);
+            }
+          }
+          u.onend = advance;
+          u.onerror = advance;
+          window.speechSynthesis.speak(u);
+          speechSeqTimer = setTimeout(advance, Math.max(2400, text.length * 110));
+        } catch (e) {
+          readingIndex = -1;
+          renderMain();
+        }
+      } else {
+        showToast(`Audio pelafalan tidak didukung peramban ini.`, true);
+        readingIndex = -1;
+        renderMain();
+      }
+    }
+
+    function audioBtnHtml(text, labelText) {
+      const encoded = encodeURIComponent(text);
+      const label = labelText ? `<span>${esc(labelText)}</span>` : ``;
+      return `<button type="button" class="btn-audio" aria-label="Putar audio pelafalan" onclick="speakAttr('${encoded}')"><span aria-hidden="true">🔊</span>${label}</button>`;
+    }
+
+    /* ===== MASKOT BURUNG HANTU ===== */
+    function owlSvg(mood, size) {
+      const s = size || 124;
+      let eyes = ``;
+      if (mood === `yes`) {
+        eyes = `<path d="M33 52q9-12 18 0" fill="none" stroke="var(--owl-cap)" stroke-width="4" stroke-linecap="round"/><path d="M69 52q9-12 18 0" fill="none" stroke="var(--owl-cap)" stroke-width="4" stroke-linecap="round"/>`;
+      } else if (mood === `no`) {
+        eyes = `<circle cx="42" cy="50" r="5" fill="var(--owl-cap)"/><circle cx="78" cy="50" r="5" fill="var(--owl-cap)"/><circle cx="44" cy="48" r="1.8" fill="var(--owl-white)"/><circle cx="80" cy="48" r="1.8" fill="var(--owl-white)"/>`;
+      } else {
+        eyes = `<circle cx="42" cy="50" r="8" fill="var(--owl-cap)"/><circle cx="78" cy="50" r="8" fill="var(--owl-cap)"/><circle cx="45" cy="47" r="2.2" fill="var(--owl-white)"/><circle cx="81" cy="47" r="2.2" fill="var(--owl-white)"/>`;
+      }
+      const cap = mood === `grad`
+        ? `<path d="M60 4l36 13-36 13-36-13z" fill="var(--owl-cap)"/><rect x="52" y="18" width="16" height="8" rx="2" fill="var(--owl-cap)"/>`
+        : `<rect x="44" y="86" width="32" height="20" rx="3" fill="var(--owl-book)"/><line x1="60" y1="86" x2="60" y2="106" stroke="var(--owl-white)" stroke-width="2"/>`;
+      return `<svg width="${s}" height="${s}" viewBox="0 0 120 120" role="img" aria-label="Maskot burung hantu Mabda"><path d="M22 30L20 6l24 14h32l24-14-2 24c14 30 8 82-38 82S8 60 22 30" fill="var(--owl-body)"/><ellipse cx="60" cy="86" rx="27" ry="24" fill="var(--owl-belly)"/><circle cx="42" cy="50" r="18" fill="var(--owl-white)"/><circle cx="78" cy="50" r="18" fill="var(--owl-white)"/>${eyes}<path d="M52 63h16l-8 12z" fill="var(--owl-beak)"/>${cap}</svg>`;
+    }
+
+    /* ===== RENDER NAVIGASI ATAS ===== */
+    function renderTopbar() {
+      const topbar = document.getElementById(`topbar`);
+      if (!topbar) return;
+      const st = currentStudent();
+      const soundLabel = appState.sound ? `🔊 Suara aktif` : `🔇 Suara mati`;
+      let navButtons = ``;
+
+      if (appState.activeView === `teacher`) {
+        navButtons = `
+          <button type="button" class="btn btn-secondary btn-sm" onclick="goView('about')">Tentang &amp; Saran</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="logout()">Keluar Dasbor</button>
+        `;
+      } else if (st) {
+        navButtons = `
+          <button type="button" class="btn btn-secondary btn-sm" onclick="goView('home')">Beranda</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="goView('about')">Tentang &amp; Saran</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="toggleSound()">${soundLabel}</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="logout()">Keluar</button>
+        `;
+      } else {
+        navButtons = `
+          <button type="button" class="btn btn-secondary btn-sm" onclick="goView('welcome')">Masuk</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="goView('about')">Tentang &amp; Saran</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="toggleSound()">${soundLabel}</button>
+        `;
+      }
+
+      topbar.innerHTML = `
+        <div class="brand-group">
+          <span class="ar brand-ar">مَبْدَأٌ</span>
+          <span class="brand-sub">Bahasa Arab Pemula</span>
+          <span class="badge-emerald">CEFR A1</span>
+        </div>
+        <nav class="nav-actions" aria-label="Navigasi utama">
+          ${navButtons}
+        </nav>
+      `;
+    }
+
+    /* ===== NAVIGASI VIEW ===== */
+    function goView(viewName) {
+      stopSpeechSequence();
+      quizSession = null;
+      appState.activeView = viewName;
+      persistState();
+      renderAll();
+      window.scrollTo(0, 0);
+    }
+
+    function openTheme(themeId, tabName) {
+      stopSpeechSequence();
+      quizSession = null;
+      appState.activeThemeId = themeId;
+      if (tabName) appState.activeTab = tabName;
+      appState.activeView = `theme`;
+      vocabQuery = ``;
+      vocabCat = `Semua`;
+      focusIndex = 0;
+      focusFlipped = false;
+      persistState();
+      renderAll();
+      window.scrollTo(0, 0);
+    }
+
+    function switchTab(tabName) {
+      stopSpeechSequence();
+      quizSession = null;
+      appState.activeTab = tabName;
+      vocabQuery = ``;
+      vocabCat = `Semua`;
+      focusIndex = 0;
+      focusFlipped = false;
+      persistState();
+      renderMain();
+    }
+
+    function toggleSound() {
+      appState.sound = !appState.sound;
+      if (!appState.sound) stopSpeechSequence();
+      persistState();
+      renderTopbar();
+      showToast(appState.sound ? `Audio pelafalan diaktifkan.` : `Audio pelafalan dimatikan.`, false);
+    }
+
+    function logout() {
+      stopSpeechSequence();
+      quizSession = null;
+      appState.activeUserKey = null;
+      appState.activeView = `welcome`;
+      persistState();
+      renderAll();
+    }
+
+    /* ===== HALAMAN MASUK (WELCOME) ===== */
+    function setWelcomeRole(role) {
+      welcomeRole = role;
+      renderMain();
+    }
+
+    function renderWelcome() {
+      const isStudent = welcomeRole === `student`;
+      return `
+        <section class="panel welcome-hero">
+          <div class="stack-md">
+            <p class="kicker">Platform Belajar Bahasa Arab Interaktif</p>
+            <h1 class="title">Mulai Langkah Pertama di <em>مَبْدَأٌ</em></h1>
+            <p class="muted">
+              Pelajari kosakata dasar (mufradat), percakapan sehari-hari (hiwar), bacaan cerita, kaidah bahasa dalam konteks, hingga kuis bertingkat CEFR A1 bersama maskot burung hantu.
+            </p>
+            <div class="ornament-rule">◆ 3 Tema Inti CEFR A1 ◆</div>
+            <div class="row-gap">
+              <span class="badge-terracotta"><span class="ar">التَّعَارُفُ</span> · Perkenalan</span>
+              <span class="badge-emerald"><span class="ar">أُسْرَتِي</span> · Keluargaku</span>
+              <span class="badge-brass"><span class="ar">مَدْرَسَتِي</span> · Sekolahku</span>
+            </div>
+          </div>
+
+          <div class="panel-soft stack-md">
+            <div class="row-between">
+              <div>
+                <p class="kicker">Pilih Peran Masuk</p>
+                <p class="ar ar-md">أَهْلًا وَسَهْلًا!</p>
+              </div>
+              ${owlSvg(`hi`, 88)}
+            </div>
+
+            <div class="role-tabs" role="tablist" aria-label="Peran pengguna">
+              <button type="button" class="btn ${isStudent ? `btn-primary` : `btn-secondary`} btn-sm" onclick="setWelcomeRole('student')">
+                <span class="ar">طَالِبٌ</span> · Siswa
+              </button>
+              <button type="button" class="btn ${!isStudent ? `btn-primary` : `btn-secondary`} btn-sm" onclick="setWelcomeRole('teacher')">
+                <span class="ar">مُدَرِّسٌ</span> · Guru
+              </button>
+            </div>
+
+            ${isStudent ? `
+              <form class="form-grid" onsubmit="handleStudentLogin(event)">
+                <div class="field">
+                  <label for="st-name">Nama Lengkap Siswa</label>
+                  <input id="st-name" class="input" type="text" placeholder="Contoh: Ahmad Fauzan" required>
+                </div>
+                <div class="form-row">
+                  <div class="field">
+                    <label for="st-level">Jenjang</label>
+                    <select id="st-level" class="select">
+                      <option value="SMP">SMP / MTs</option>
+                      <option value="SMA">SMA / MA</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="st-class">Kelas</label>
+                    <input id="st-class" class="input" type="text" placeholder="Contoh: 7A" required>
+                  </div>
+                </div>
+                <p id="login-err" class="muted" role="alert"></p>
+                <button type="submit" class="btn btn-primary">Mulai Petualangan Belajar</button>
+              </form>
+            ` : `
+              <form class="form-grid" onsubmit="handleTeacherLogin(event)">
+                <div class="field">
+                  <label for="tc-pin">PIN Dasbor Guru</label>
+                  <input id="tc-pin" class="input" type="password" inputmode="numeric" placeholder="Masukkan PIN guru" required>
+                </div>
+                <p class="muted">PIN bawaan untuk percobaan: <strong>1234</strong> (dapat diganti di dalam dasbor).</p>
+                <p id="login-err" class="muted" role="alert"></p>
+                <button type="submit" class="btn btn-primary">Masuk Dasbor Guru</button>
+              </form>
+            `}
+          </div>
+        </section>
+      `;
+    }
+
+    function handleStudentLogin(e) {
+      e.preventDefault();
+      const nameEl = document.getElementById(`st-name`);
+      const levelEl = document.getElementById(`st-level`);
+      const classEl = document.getElementById(`st-class`);
+      const errEl = document.getElementById(`login-err`);
+      if (!nameEl || !levelEl || !classEl) return;
+
+      const name = nameEl.value.trim();
+      const cls = classEl.value.trim();
+      if (!name || !cls) {
+        if (errEl) errEl.textContent = `Isi nama lengkap dan kelas terlebih dahulu.`;
+        return;
+      }
+
+      const key = (name + `|` + cls + `|` + levelEl.value).toLowerCase();
+      if (!appState.students[key]) {
+        appState.students[key] = ensureStudentProgress({
+          name: name,
+          cls: levelEl.value + ` ` + cls,
+          tries: 0,
+          miss: {}
+        });
+      } else {
+        appState.students[key] = ensureStudentProgress(appState.students[key]);
+      }
+      appState.students[key].last = new Date().toLocaleString(`id-ID`);
+      appState.activeUserKey = key;
+      appState.activeView = `home`;
+      persistState();
+      renderAll();
+    }
+
+    function handleTeacherLogin(e) {
+      e.preventDefault();
+      const pinEl = document.getElementById(`tc-pin`);
+      const errEl = document.getElementById(`login-err`);
+      if (!pinEl) return;
+      if (pinEl.value === appState.pin) {
+        appState.activeUserKey = null;
+        appState.activeView = `teacher`;
+        persistState();
+        renderAll();
+      } else {
+        if (errEl) errEl.textContent = `PIN salah. Periksa kembali PIN guru Anda (bawaan: 1234).`;
+      }
+    }
+
+    /* ===== BERANDA SISWA ===== */
+    function renderHome() {
+      const st = currentStudent();
+      if (!st) return renderWelcome();
+      ensureStudentProgress(st);
+
+      const starsTotal = totalStudentStars(st);
+      const maxStars = THEME_ORDER.length * 9;
+      const doneLevels = completedLevelsCount(st);
+      const pct = Math.round((doneLevels / (THEME_ORDER.length * 3)) * 100);
+      const mood = doneLevels === 9 ? `grad` : (starsTotal > 0 ? `yes` : `hi`);
+
+      const themeCards = THEME_ORDER.map(function (tid, idx) {
+        const th = THEMES[tid];
+        const tStars = themeStars(st, tid);
+        const tDone = st.progress[tid].stars.filter(function (x) { return x > 0; }).length;
+        const archClass = idx === 0 ? `arch-card is-featured` : (idx === 1 ? `arch-card is-emerald` : `arch-card`);
+        return `
+          <article class="${archClass}">
+            <span class="badge-brass">Tema ${idx + 1}</span>
+            <div>
+              <div class="ar ar-xl">${th.ar}</div>
+              <h2 class="section-title">${th.title}</h2>
+            </div>
+            <p class="muted">${th.subtitle}</p>
+            <div class="row-gap">
+              <span class="badge-emerald">${th.vocab.length} Mufradat</span>
+              <span class="badge-terracotta">⭐ ${tStars}/9 · ${tDone}/3 Level</span>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="openTheme('${tid}', 'Mufradat')">
+              Jelajahi Tema
+            </button>
+          </article>
+        `;
+      }).join(``);
+
+      return `
+        <section class="panel student-banner">
+          <div class="student-identity">
+            ${owlSvg(mood, 108)}
+            <div class="stack-sm">
+              <p class="ar ar-lg">أَهْلًا وَسَهْلًا، ${esc(st.name)}!</p>
+              <p class="muted"><strong>${esc(st.cls)}</strong> · ⭐ ${starsTotal} dari ${maxStars} bintang terkumpul · ${doneLevels}/9 level selesai</p>
+              <div class="progress-track" aria-label="Progres keseluruhan">
+                <div class="progress-fill" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          </div>
+          <div class="row-gap">
+            <span class="badge-emerald">Progres ${pct}%</span>
+          </div>
+        </section>
+
+        <div class="ornament-rule">◆ Pilih Tema Belajar ◆</div>
+
+        <section class="card-grid" aria-label="Daftar tema bahasa Arab">
+          ${themeCards}
+        </section>
+      `;
+    }
+
+    /* ===== RUANG TEMA (MUFRADAT, HIWAR, CERITA, KAIDAH, KUIS) ===== */
+    function renderTheme() {
+      const st = currentStudent();
+      if (!st) return renderWelcome();
+      ensureStudentProgress(st);
+
+      const th = THEMES[appState.activeThemeId] || THEMES.taaruf;
+      const tabs = [`Mufradat`, `Hiwar`, `Cerita`, `Kaidah`, `Kuis`];
+      const tStars = themeStars(st, th.id);
+
+      const tabButtons = tabs.map(function (t) {
+        const active = appState.activeTab === t;
+        return `<button type="button" class="tab-btn ${active ? `is-active` : ``}" onclick="switchTab('${t}')">${t}</button>`;
+      }).join(``);
+
+      let tabBody = ``;
+      if (appState.activeTab === `Mufradat`) tabBody = renderMufradatTab(th, st);
+      else if (appState.activeTab === `Hiwar`) tabBody = renderHiwarTab(th);
+      else if (appState.activeTab === `Cerita`) tabBody = renderCeritaTab(th);
+      else if (appState.activeTab === `Kaidah`) tabBody = renderKaidahTab(th);
+      else if (appState.activeTab === `Kuis`) tabBody = renderKuisTab(th, st);
+
+      return `
+        <section class="stack-md">
+          <div class="panel row-between">
+            <div class="stack-sm">
+              <div class="row-gap">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="goView('home')">← Semua Tema</button>
+                <span class="badge-terracotta">⭐ ${tStars}/9 Bintang Tema Ini</span>
+              </div>
+              <h1 class="title"><span class="ar">${th.ar}</span> — <em>${th.title}</em></h1>
+              <p class="muted">${th.subtitle}</p>
+            </div>
+            <div class="row-gap">
+              ${THEME_ORDER.map(function (tid) {
+                const other = THEMES[tid];
+                const isCurr = tid === th.id;
+                return `<button type="button" class="btn ${isCurr ? `btn-primary` : `btn-secondary`} btn-sm" onclick="openTheme('${tid}', '${appState.activeTab}')">${other.title}</button>`;
+              }).join(``)}
+            </div>
+          </div>
+
+          <div class="tab-bar" role="tablist" aria-label="Menu materi tema">
+            ${tabButtons}
+          </div>
+
+          <div id="tab-content" class="stack-md">
+            ${tabBody}
+          </div>
+        </section>
+      `;
+    }
+
+    /* ----- TAB 1: MUFRADAT ----- */
+    function getFilteredVocab(th) {
+      const qPlain = stripHarakat(vocabQuery.trim());
+      return th.vocab.map(function (v, idx) {
+        return { v: v, idx: idx };
+      }).filter(function (item) {
+        const matchCat = vocabCat === `Semua` || item.v.cat === vocabCat;
+        if (!matchCat) return false;
+        if (!qPlain) return true;
+        return stripHarakat(item.v.ar + ` ` + item.v.id + ` ` + item.v.cat).includes(qPlain);
+      });
+    }
+
+    function renderMufradatTab(th, st) {
+      const cats = [`Semua`];
+      th.vocab.forEach(function (v) {
+        if (cats.indexOf(v.cat) === -1) cats.push(v.cat);
+      });
+      const filtered = getFilteredVocab(th);
+      const masteredCount = th.vocab.filter(function (_, i) {
+        return !!st.masteredVocab[th.id + `_` + i];
+      }).length;
+
+      let contentHtml = ``;
+      if (vocabMode === `focus`) {
+        if (filtered.length === 0) {
+          contentHtml = `<div class="panel-soft"><p class="muted">Tidak ada kosakata yang cocok dengan pencarian Anda. Coba ubah kata kunci atau pilih kategori "Semua".</p></div>`;
+        } else {
+          if (focusIndex >= filtered.length) focusIndex = 0;
+          if (focusIndex < 0) focusIndex = filtered.length - 1;
+          const item = filtered[focusIndex];
+          const isMastered = !!st.masteredVocab[th.id + `_` + item.idx];
+          contentHtml = `
+            <div class="focus-deck">
+              <div class="row-between">
+                <span class="badge-brass">Kartu ${focusIndex + 1} dari ${filtered.length}</span>
+                <span class="badge-emerald">${esc(item.v.cat)}</span>
+              </div>
+              <div class="focus-card">
+                <div class="ar ar-xl">${item.v.ar}</div>
+                ${audioBtnHtml(item.v.ar, `Dengar Pelafalan`)}
+                <button type="button" class="btn ${focusFlipped ? `btn-secondary` : `btn-primary`}" onclick="toggleFocusFlip()">
+                  ${focusFlipped ? esc(item.v.id) : `Ketuk untuk Lihat Arti`}
+                </button>
+                <button type="button" class="btn ${isMastered ? `btn-emerald` : `btn-secondary`} btn-sm" onclick="toggleMastered('${th.id}', ${item.idx})">
+                  ${isMastered ? `✓ Sudah Dikuasai` : `Tandai Sudah Dikuasai`}
+                </button>
+              </div>
+              <div class="row-between">
+                <button type="button" class="btn btn-secondary" onclick="stepFocus(-1)">← Sebelumnya</button>
+                <button type="button" class="btn btn-primary" onclick="stepFocus(1)">Berikutnya →</button>
+              </div>
+            </div>
+          `;
+        }
+      } else {
+        contentHtml = `<div id="vocab-grid" class="card-grid">${renderVocabCardsHtml(th, st, filtered)}</div>`;
+      }
+
+      return `
+        <div class="panel stack-md">
+          <div class="row-between">
+            <div>
+              <h2 class="section-title">Kosakata Inti (${th.vocab.length} Entri)</h2>
+              <p class="muted">Ketuk tombol <strong>Lihat Arti</strong> untuk berlatih seperti kartu flash, atau pindah ke Mode Fokus.</p>
+            </div>
+            <div class="row-gap">
+              <span class="badge-emerald">Dikuasai: ${masteredCount}/${th.vocab.length}</span>
+              <button type="button" class="btn ${vocabMode === `grid` ? `btn-primary` : `btn-secondary`} btn-sm" onclick="setVocabMode('grid')">Daftar Kartu</button>
+              <button type="button" class="btn ${vocabMode === `focus` ? `btn-primary` : `btn-secondary`} btn-sm" onclick="setVocabMode('focus')">Mode Fokus</button>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="vocab-search">Cari Kosakata (Arab / Indonesia)</label>
+              <input id="vocab-search" class="input" type="search" value="${esc(vocabQuery)}" placeholder="Ketik kata, misal: guru atau طالب" oninput="onVocabSearch(this.value)">
+            </div>
+            <div class="field">
+              <label for="vocab-cat">Filter Kategori</label>
+              <select id="vocab-cat" class="select" onchange="onVocabCat(this.value)">
+                ${cats.map(function (c) {
+                  return `<option value="${esc(c)}" ${c === vocabCat ? `selected` : ``}>${esc(c)}</option>`;
+                }).join(``)}
+              </select>
+            </div>
+          </div>
+        </div>
+        ${contentHtml}
+      `;
+    }
+
+    function renderVocabCardsHtml(th, st, filtered) {
+      if (filtered.length === 0) {
+        return `<div class="panel-soft"><p class="muted">Kosakata tidak ditemukan. Kosongkan kotak pencarian atau pilih kategori "Semua".</p></div>`;
+      }
+      return filtered.map(function (item) {
+        const v = item.v;
+        const idx = item.idx;
+        const isMastered = !!st.masteredVocab[th.id + `_` + idx];
+        return `
+          <article class="vocab-card ${isMastered ? `is-mastered` : ``}">
+            <div class="row-between">
+              <span class="badge-emerald">${esc(v.cat)}</span>
+              ${audioBtnHtml(v.ar, ``)}
+            </div>
+            <div class="ar ar-lg" style="text-align:center;">${v.ar}</div>
+            <div class="vocab-meaning is-hidden" id="meaning-${idx}">Ketuk tombol arti untuk berlatih</div>
+            <div class="row-between">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="revealMeaning(${idx}, '${encodeURIComponent(v.id)}')">Lihat Arti</button>
+              <button type="button" class="btn ${isMastered ? `btn-emerald` : `btn-secondary`} btn-sm" onclick="toggleMastered('${th.id}', ${idx})">
+                ${isMastered ? `✓ Dikuasai` : `Tandai`}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function onVocabSearch(val) {
+      vocabQuery = val;
+      focusIndex = 0;
+      focusFlipped = false;
+      if (vocabMode === `focus`) {
+        renderMain();
+        return;
+      }
+      const grid = document.getElementById(`vocab-grid`);
+      const st = currentStudent();
+      const th = THEMES[appState.activeThemeId];
+      if (grid && st && th) {
+        grid.innerHTML = renderVocabCardsHtml(th, st, getFilteredVocab(th));
+      }
+    }
+
+    function onVocabCat(val) {
+      vocabCat = val;
+      focusIndex = 0;
+      focusFlipped = false;
+      renderMain();
+    }
+
+    function setVocabMode(mode) {
+      vocabMode = mode;
+      focusIndex = 0;
+      focusFlipped = false;
+      renderMain();
+    }
+
+    function toggleFocusFlip() {
+      focusFlipped = !focusFlipped;
+      renderMain();
+    }
+
+    function stepFocus(delta) {
+      const th = THEMES[appState.activeThemeId];
+      const len = getFilteredVocab(th).length;
+      if (!len) return;
+      focusIndex = (focusIndex + delta + len) % len;
+      focusFlipped = false;
+      renderMain();
+    }
+
+    function revealMeaning(idx, encodedId) {
+      const box = document.getElementById(`meaning-` + idx);
+      if (!box) return;
+      if (box.classList.contains(`is-hidden`)) {
+        box.textContent = decodeURIComponent(encodedId);
+        box.classList.remove(`is-hidden`);
+      } else {
+        box.textContent = `Ketuk tombol arti untuk berlatih`;
+        box.classList.add(`is-hidden`);
+      }
+    }
+
+    function toggleMastered(themeId, idx) {
+      const st = currentStudent();
+      if (!st) return;
+      const key = themeId + `_` + idx;
+      if (st.masteredVocab[key]) delete st.masteredVocab[key];
+      else st.masteredVocab[key] = true;
+      persistState();
+      renderMain();
+    }
+
+    /* ----- TAB 2: HIWAR ----- */
+    function renderHiwarTab(th) {
+      return `
+        <div class="panel row-between">
+          <div>
+            <h2 class="section-title">الْحِوَارُ — Percakapan Interaktif</h2>
+            <p class="muted">Dengarkan pelafalan tiap baris dialog atau sembunyikan terjemahan untuk menguji pemahaman.</p>
+          </div>
+          <div class="row-gap">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleTranslation()">
+              ${hideTranslation ? `Tampilkan Terjemahan` : `Sembunyikan Terjemahan`}
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="playAllHiwar()">
+              🔊 Putar Semua Dialog
+            </button>
+          </div>
+        </div>
+        <div class="hiwar-stream">
+          ${th.hiwar.map(function (h, i) {
+            const activeClass = readingIndex === i ? ` is-reading` : ``;
+            return `
+              <article class="bubble ${h.side === `a` ? `speaker-a` : `speaker-b`}${activeClass}">
+                <div class="bubble-head">
+                  <strong class="ar">${h.name}</strong>
+                  ${audioBtnHtml(h.ar, `Putar`)}
+                </div>
+                <div class="ar ar-lg">${h.ar}</div>
+                ${hideTranslation ? `` : `<p class="muted">${esc(h.id)}</p>`}
+              </article>
+            `;
+          }).join(``)}
+        </div>
+      `;
+    }
+
+    function toggleTranslation() {
+      hideTranslation = !hideTranslation;
+      renderMain();
+    }
+
+    function playAllHiwar() {
+      const th = THEMES[appState.activeThemeId];
+      if (!th) return;
+      playSequence(th.hiwar, 0);
+    }
+
+    /* ----- TAB 3: CERITA ----- */
+    function renderCeritaTab(th) {
+      const fullArabic = th.story.map(function (x) { return x.ar; }).join(`، `);
+      return `
+        <div class="panel stack-md">
+          <div class="row-between">
+            <div>
+              <p class="kicker">الْقِصَّةُ · Teks Bacaan</p>
+              <h2 class="section-title"><span class="ar">${th.storyTitleAr}</span> — ${th.storyTitleId}</h2>
+            </div>
+            <div class="row-gap">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="toggleTranslation()">
+                ${hideTranslation ? `Tampilkan Terjemahan` : `Sembunyikan Terjemahan`}
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="playAllStory()">
+                🔊 Putar Seluruh Cerita
+              </button>
+            </div>
+          </div>
+
+          <div class="panel-soft">
+            <p class="kicker">Teks Utuh</p>
+            <p class="ar ar-lg">${fullArabic}</p>
+          </div>
+
+          <div class="panel-soft stack-sm">
+            <p class="kicker">Bacaan Per Kalimat</p>
+            ${th.story.map(function (s, i) {
+              const activeClass = readingIndex === i ? ` is-reading` : ``;
+              return `
+                <div class="story-line${activeClass}">
+                  <div class="stack-sm">
+                    <div class="ar ar-lg">${s.ar}</div>
+                    ${hideTranslation ? `` : `<p class="muted">${i + 1}. ${esc(s.id)}</p>`}
+                  </div>
+                  ${audioBtnHtml(s.ar, `Putar`)}
+                </div>
+              `;
+            }).join(``)}
+          </div>
+        </div>
+      `;
+    }
+
+    function playAllStory() {
+      const th = THEMES[appState.activeThemeId];
+      if (!th) return;
+      playSequence(th.story, 0);
+    }
+
+    /* ----- TAB 4: KAIDAH ----- */
+    function renderKaidahTab(th) {
+      return `
+        <div class="panel">
+          <h2 class="section-title">الْقَوَاعِدُ — Kaidah Bahasa dalam Konteks</h2>
+          <p class="muted">Pahami pola kalimat dasar tema <strong>${th.title}</strong> melalui penjelasan ringkas dan contoh berharakat lengkap.</p>
+        </div>
+        <div class="stack-md">
+          ${th.kaidah.map(function (k, idx) {
+            return `
+              <article class="kaidah-card">
+                <div class="row-gap">
+                  <span class="badge-brass">Kaidah ${idx + 1}</span>
+                  <h3 class="section-title">${esc(k.title)}</h3>
+                </div>
+                <p class="muted">${esc(k.desc)}</p>
+                <div class="example-box">
+                  <span class="ar ar-md">${k.ex}</span>
+                  ${audioBtnHtml(k.ex, `Dengar Contoh`)}
+                </div>
+              </article>
+            `;
+          }).join(``)}
+        </div>
+      `;
+    }
+
+    /* ----- TAB 5: KUIS BERTINGKAT BERBINTANG ----- */
+    function renderKuisTab(th, st) {
+      if (quizSession && quizSession.themeId === th.id) {
+        if (quizSession.finished) return renderQuizResult(th, st);
+        return renderQuizQuestion(th);
+      }
+
+      const prog = st.progress[th.id];
+      const levelCards = LEVEL_NAMES.map(function (lvlName, i) {
+        const isOpen = i === 0 || prog.stars[i - 1] > 0;
+        const starsEarned = prog.stars[i];
+        const bestScore = prog.score[i];
+        const archCls = i === 0 ? `arch-card is-featured` : (i === 1 ? `arch-card is-emerald` : `arch-card`);
+        return `
+          <article class="${archCls}">
+            <span class="badge-brass">Level ${i + 1}</span>
+            <h3 class="section-title">${lvlName}</h3>
+            <p class="muted">${th.quiz[i].length} Soal · Skor terbaik: <strong>${bestScore}%</strong></p>
+            <div class="row-gap">
+              <span class="badge-terracotta">${starsEarned > 0 ? `⭐`.repeat(starsEarned) + ` (${starsEarned}/3)` : `Belum ada bintang`}</span>
+            </div>
+            <button type="button" class="btn ${isOpen ? `btn-primary` : `btn-secondary`}" ${isOpen ? `` : `disabled`} onclick="startQuiz('${th.id}', ${i})">
+              ${isOpen ? (starsEarned > 0 ? `Ulangi Kuis` : `Mulai Kuis`) : `🔒 Selesaikan Level ${i}`}
+            </button>
+          </article>
+        `;
+      }).join(``);
+
+      return `
+        <div class="panel">
+          <h2 class="section-title">الِاخْتِبَارُ — Kuis Bertingkat Berbintang</h2>
+          <p class="muted">Raih minimal skor <strong>50%</strong> (1 bintang) untuk membuka level berikutnya. Skor 75% mendapat 2 bintang, dan 100% mendapat 3 bintang.</p>
+        </div>
+        <div class="card-grid">
+          ${levelCards}
+        </div>
+      `;
+    }
+
+    function startQuiz(themeId, lvIdx) {
+      stopSpeechSequence();
+      const th = THEMES[themeId];
+      if (!th) return;
+      quizSession = {
+        themeId: themeId,
+        lv: lvIdx,
+        no: 0,
+        right: 0,
+        answered: false,
+        lastOk: false,
+        chosenIdx: -1,
+        selectedWords: [],
+        showHint: false,
+        finished: false
+      };
+      renderMain();
+    }
+
+    function renderQuizQuestion(th) {
+      const qs = th.quiz[quizSession.lv];
+      const item = qs[quizSession.no];
+      const total = qs.length;
+
+      let bodyHtml = ``;
+      if (item.type === `audio`) {
+        bodyHtml += `
+          <div class="panel row-between">
+            <div class="row-gap">
+              <button type="button" class="btn btn-primary" onclick="speakAttr('${encodeURIComponent(item.audioText)}')">🔊 Putar Audio Soal</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="toggleAudioHint()">
+                ${quizSession.showHint ? `Sembunyikan Transkrip` : `Bantuan Transkrip Latin`}
+              </button>
+            </div>
+            ${quizSession.showHint ? `<span class="badge-brass">${esc(item.hint)}</span>` : ``}
+          </div>
+        `;
+      }
+
+      if (item.type === `order`) {
+        const answerChips = quizSession.selectedWords.map(function (wIdx, pos) {
+          const word = item.words[wIdx];
+          return `<button type="button" class="word-chip" ${quizSession.answered ? `disabled` : ``} onclick="removeOrderWord(${pos})">${word}</button>`;
+        }).join(``);
+
+        const bankChips = item.words.map(function (word, wIdx) {
+          const used = quizSession.selectedWords.indexOf(wIdx) !== -1;
+          return `<button type="button" class="word-chip" ${used || quizSession.answered ? `disabled` : ``} onclick="pickOrderWord(${wIdx})">${word}</button>`;
+        }).join(``);
+
+        bodyHtml += `
+          <div class="stack-sm">
+            <p class="kicker">Susun Kata (Ketuk kata berurutan dari kanan ke kiri)</p>
+            <div class="word-answer" aria-label="Susunan kalimat Anda">
+              ${answerChips || `<span class="muted">Ketuk kata-kata di bawah untuk menyusun kalimat…</span>`}
+            </div>
+            <div class="word-bank" aria-label="Pilihan kata">${bankChips}</div>
+            ${!quizSession.answered ? `
+              <div class="row-gap">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="clearOrderWords()">Atur Ulang</button>
+                <button type="button" class="btn btn-primary" ${quizSession.selectedWords.length !== item.words.length ? `disabled` : ``} onclick="submitOrderAnswer()">Periksa Susunan</button>
+              </div>
+            ` : ``}
+          </div>
+        `;
+      } else {
+        bodyHtml += `
+          <div class="stack-sm">
+            ${item.opts.map(function (opt, idx) {
+              let cls = `quiz-option`;
+              if (quizSession.answered) {
+                if (idx === item.ans) cls += ` is-correct`;
+                else if (idx === quizSession.chosenIdx) cls += ` is-wrong`;
+              }
+              return `
+                <button type="button" class="${cls}" ${quizSession.answered ? `disabled` : ``} onclick="submitMcAnswer(${idx})">
+                  <span class="ar ar-md" dir="auto">${opt}</span>
+                  <span>${quizSession.answered && idx === item.ans ? `✓ Benar` : (quizSession.answered && idx === quizSession.chosenIdx ? `✗ Pilihanmu` : `Pilih`)}</span>
+                </button>
+              `;
+            }).join(``)}
+          </div>
+        `;
+      }
+
+      let feedbackHtml = ``;
+      if (quizSession.answered) {
+        const rightAnswerDisplay = item.type === `order` ? item.ans.join(` `) : item.opts[item.ans];
+        feedbackHtml = `
+          <div class="feedback-box ${quizSession.lastOk ? `is-ok` : `is-err`}" role="status">
+            ${owlSvg(quizSession.lastOk ? `yes` : `no`, 78)}
+            <div class="stack-sm" style="flex:1;">
+              <strong>${quizSession.lastOk ? `أَحْسَنْتَ! Jawaban kamu tepat.` : `Belum tepat — pelajari penjelasannya:`}</strong>
+              <p class="muted">${esc(item.exp)}</p>
+              <p>Jawaban tepat: <strong class="ar ar-md" dir="auto">${rightAnswerDisplay}</strong></p>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="nextQuizStep()">
+              ${quizSession.no + 1 < total ? `Soal Berikutnya →` : `Lihat Hasil Kuis`}
+            </button>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="panel stack-md">
+          <div class="row-between">
+            <div class="row-gap">
+              <span class="badge-brass">Level ${quizSession.lv + 1}: ${LEVEL_NAMES[quizSession.lv]}</span>
+              <span class="badge-emerald">Soal ${quizSession.no + 1} / ${total}</span>
+            </div>
+            <div class="row-gap">
+              <span class="badge-terracotta">Benar: ${quizSession.right}</span>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="exitQuiz()">Berhenti</button>
+            </div>
+          </div>
+
+          <h3 class="section-title" dir="auto">${item.q}</h3>
+          ${bodyHtml}
+          ${feedbackHtml}
+        </div>
+      `;
+    }
+
+    function toggleAudioHint() {
+      if (!quizSession) return;
+      quizSession.showHint = !quizSession.showHint;
+      renderMain();
+    }
+
+    function pickOrderWord(wIdx) {
+      if (!quizSession || quizSession.answered) return;
+      if (quizSession.selectedWords.indexOf(wIdx) === -1) {
+        quizSession.selectedWords.push(wIdx);
+        renderMain();
+      }
+    }
+
+    function removeOrderWord(pos) {
+      if (!quizSession || quizSession.answered) return;
+      quizSession.selectedWords.splice(pos, 1);
+      renderMain();
+    }
+
+    function clearOrderWords() {
+      if (!quizSession || quizSession.answered) return;
+      quizSession.selectedWords = [];
+      renderMain();
+    }
+
+    function recordMiss(th, item) {
+      const st = currentStudent();
+      if (!st) return;
+      const key = `[` + th.title + `] ` + item.q;
+      st.miss[key] = (st.miss[key] || 0) + 1;
+      persistState();
+    }
+
+    function submitMcAnswer(idx) {
+      if (!quizSession || quizSession.answered) return;
+      const th = THEMES[quizSession.themeId];
+      const item = th.quiz[quizSession.lv][quizSession.no];
+      const ok = idx === item.ans;
+      quizSession.answered = true;
+      quizSession.chosenIdx = idx;
+      quizSession.lastOk = ok;
+      if (ok) quizSession.right += 1;
+      else recordMiss(th, item);
+      renderMain();
+    }
+
+    function submitOrderAnswer() {
+      if (!quizSession || quizSession.answered) return;
+      const th = THEMES[quizSession.themeId];
+      const item = th.quiz[quizSession.lv][quizSession.no];
+      const built = quizSession.selectedWords.map(function (wIdx) { return item.words[wIdx]; });
+      const ok = built.join(` `) === item.ans.join(` `);
+      quizSession.answered = true;
+      quizSession.lastOk = ok;
+      if (ok) quizSession.right += 1;
+      else recordMiss(th, item);
+      renderMain();
+    }
+
+    function nextQuizStep() {
+      if (!quizSession) return;
+      const th = THEMES[quizSession.themeId];
+      const qs = th.quiz[quizSession.lv];
+      if (quizSession.no + 1 < qs.length) {
+        quizSession.no += 1;
+        quizSession.answered = false;
+        quizSession.chosenIdx = -1;
+        quizSession.selectedWords = [];
+        quizSession.showHint = false;
+        renderMain();
+        return;
+      }
+
+      const st = currentStudent();
+      const pct = Math.round((quizSession.right / qs.length) * 100);
+      const starsEarned = pct === 100 ? 3 : (pct >= 75 ? 2 : (pct >= 50 ? 1 : 0));
+      if (st) {
+        const p = st.progress[th.id];
+        p.stars[quizSession.lv] = Math.max(p.stars[quizSession.lv], starsEarned);
+        p.score[quizSession.lv] = Math.max(p.score[quizSession.lv], pct);
+        st.tries += 1;
+        st.last = new Date().toLocaleString(`id-ID`);
+        persistState();
+      }
+      quizSession.finished = true;
+      quizSession.finalPct = pct;
+      quizSession.finalStars = starsEarned;
+      renderMain();
+    }
+
+    function renderQuizResult(th, st) {
+      const pct = quizSession.finalPct;
+      const starsEarned = quizSession.finalStars;
+      const mood = starsEarned === 3 ? `grad` : (starsEarned > 0 ? `yes` : `no`);
+      return `
+        <div class="panel stack-md" style="text-align:center; align-items:center;">
+          ${owlSvg(mood, 128)}
+          <span class="badge-brass">Hasil Kuis · ${th.title} (Level ${quizSession.lv + 1})</span>
+          <h2 class="title">Skor Akhir: <em>${pct}%</em></h2>
+          <p class="ar ar-lg">${starsEarned > 0 ? `⭐`.repeat(starsEarned) : `Belum ada bintang`}</p>
+          <p class="muted">
+            ${starsEarned > 0
+              ? `مُمْتَازٌ! Kamu menjawab ${quizSession.right} dari ${th.quiz[quizSession.lv].length} soal dengan benar.`
+              : `Raih minimal skor 50% untuk mendapatkan bintang dan membuka level berikutnya.`}
+          </p>
+          <div class="row-gap" style="justify-content:center;">
+            <button type="button" class="btn btn-primary" onclick="startQuiz('${th.id}', ${quizSession.lv})">Ulangi Level</button>
+            <button type="button" class="btn btn-secondary" onclick="exitQuiz()">Daftar Level</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function exitQuiz() {
+      quizSession = null;
+      renderMain();
+    }
+
+    /* ===== TENTANG & SARAN ===== */
+    function renderAbout() {
+      const st = currentStudent();
+      return `
+        <div class="two-col">
+          <section class="panel stack-md">
+            <p class="kicker">Tentang Platform</p>
+            <h1 class="title">Mengenal <em>مَبْدَأٌ</em></h1>
+            <p>
+              <strong>مَبْدَأٌ</strong> (Mabda') adalah aplikasi pembelajaran bahasa Arab interaktif tingkat pemula (CEFR A1) yang dirancang untuk siswa SMP/SMA dan guru pendamping. Materi disusun secara terstruktur agar siswa dapat mengenali kosakata, mempraktikkan percakapan, membaca cerita pendek berharakat lengkap, memahami kaidah dasar dalam konteks, serta berlatih melalui kuis bertingkat.
+            </p>
+            <div class="panel-soft stack-sm">
+              <p class="kicker">Cakupan Kurikulum</p>
+              <p class="muted"><strong>Tema 1 — التَّعَارُفُ (Perkenalan):</strong> 47 entri mufradat, dialog 14 baris Ahmad &amp; Sarah, cerita Kisah Ahmad, 8 kaidah dasar.</p>
+              <p class="muted"><strong>Tema 2 — أُسْرَتِي (Keluargaku):</strong> 36 entri mufradat, dialog 12 baris Ali &amp; Fatimah, cerita Keluarga Ahmad, 5 kaidah kepemilikan &amp; gender.</p>
+              <p class="muted"><strong>Tema 3 — مَدْرَسَتِي (Sekolahku):</strong> 28 entri mufradat inti, dialog sekolah &amp; benda kelas, cerita Sekolahku yang Indah, 5 kaidah huruf jar &amp; ta marbutah.</p>
+            </div>
+            <p class="muted">Kontak pengelola materi: tim.mabda@belajararab.id · Progres belajar dan saran tersimpan pada sesi aplikasi Anda.</p>
+          </section>
+
+          <section class="panel-soft stack-md">
+            <p class="kicker">Kirim Masukan</p>
+            <h2 class="section-title">Saran &amp; Komentar</h2>
+            <form class="form-grid" onsubmit="handleFeedbackSubmit(event)">
+              <div class="field">
+                <label for="fb-name">Nama Pengirim</label>
+                <input id="fb-name" class="input" type="text" value="${st ? esc(st.name) : ``}" placeholder="Nama lengkap Anda" required>
+              </div>
+              <div class="field">
+                <label for="fb-email">Email (Opsional)</label>
+                <input id="fb-email" class="input" type="email" placeholder="nama@email.com">
+              </div>
+              <div class="field">
+                <label for="fb-cat">Kategori Saran</label>
+                <select id="fb-cat" class="select">
+                  <option value="Materi">Materi Pembelajaran</option>
+                  <option value="Kuis">Kuis &amp; Evaluasi</option>
+                  <option value="Teknis">Teknis &amp; Audio</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fb-msg">Isi Saran atau Komentar</label>
+                <textarea id="fb-msg" class="textarea" placeholder="Tuliskan masukan Anda untuk pengembangan materi…" required></textarea>
+              </div>
+              <p id="fb-status" class="muted" role="status"></p>
+              <button type="submit" class="btn btn-primary">Simpan Saran</button>
+            </form>
+          </section>
+        </div>
+      `;
+    }
+
+    function handleFeedbackSubmit(e) {
+      e.preventDefault();
+      const nEl = document.getElementById(`fb-name`);
+      const eEl = document.getElementById(`fb-email`);
+      const cEl = document.getElementById(`fb-cat`);
+      const mEl = document.getElementById(`fb-msg`);
+      const sEl = document.getElementById(`fb-status`);
+      if (!nEl || !eEl || !cEl || !mEl) return;
+
+      const n = nEl.value.trim();
+      const m = mEl.value.trim();
+      if (!n || !m || !eEl.checkValidity()) {
+        if (sEl) sEl.textContent = `Mohon isi nama, saran, dan pastikan format email valid.`;
+        return;
+      }
+
+      appState.feedback.unshift({
+        n: n,
+        e: eEl.value.trim(),
+        c: cEl.value,
+        m: m,
+        date: new Date().toLocaleString(`id-ID`)
+      });
+      mEl.value = ``;
+      persistState();
+      if (sEl) sEl.textContent = `Terima kasih! Saran Anda tersimpan dan dapat dipantau di Dasbor Guru.`;
+      showToast(`Saran berhasil disimpan.`, false);
+    }
+
+    /* ===== DASBOR GURU ===== */
+    function renderTeacher() {
+      const list = Object.values(appState.students).map(ensureStudentProgress);
+      const totalTries = list.reduce(function (t, s) { return t + s.tries; }, 0);
+      const totalStars = list.reduce(function (t, s) { return t + totalStudentStars(s); }, 0);
+
+      const allBestScores = [];
+      const missCounts = {};
+      list.forEach(function (s) {
+        THEME_ORDER.forEach(function (tid) {
+          s.progress[tid].score.forEach(function (sc, idx) {
+            if (sc > 0 || s.progress[tid].stars[idx] > 0) allBestScores.push(sc);
+          });
+        });
+        Object.entries(s.miss).forEach(function (entry) {
+          missCounts[entry[0]] = (missCounts[entry[0]] || 0) + entry[1];
+        });
+      });
+
+      const avgScore = allBestScores.length
+        ? Math.round(allBestScores.reduce(function (a, b) { return a + b; }, 0) / allBestScores.length)
+        : 0;
+
+      const topMisses = Object.entries(missCounts)
+        .sort(function (a, b) { return b[1] - a[1]; })
+        .slice(0, 6);
+
+      return `
+        <section class="stack-lg">
+          <div class="panel row-between">
+            <div>
+              <p class="kicker">مُدَرِّسٌ · Pemantauan Kelas</p>
+              <h1 class="title">Dasbor <em>Guru</em></h1>
+              <p class="muted">Pantau perkembangan siswa, perolehan bintang per tema, soal yang sering salah, dan saran masuk.</p>
+            </div>
+            <div class="row-gap">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="exportStudentsCsv()">Ekspor CSV</button>
+              <button type="button" id="reset-data-btn" class="btn btn-danger btn-sm" data-armed="false" onclick="resetStudentData(this)">Hapus Data Siswa</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <article class="arch-card is-featured">
+              <p class="kicker">Total Siswa</p>
+              <div class="stat-num">${list.length}</div>
+              <span class="badge-emerald">Terdaftar</span>
+            </article>
+            <article class="arch-card">
+              <p class="kicker">Percobaan Kuis</p>
+              <div class="stat-num">${totalTries}</div>
+              <span class="badge-brass">Sesi Selesai</span>
+            </article>
+            <article class="arch-card is-emerald">
+              <p class="kicker">Rata-rata Skor</p>
+              <div class="stat-num">${avgScore}%</div>
+              <span class="badge-emerald">Skor Terbaik</span>
+            </article>
+            <article class="arch-card">
+              <p class="kicker">Total Bintang</p>
+              <div class="stat-num">${totalStars}</div>
+              <span class="badge-terracotta">⭐ Kolektif</span>
+            </article>
+          </div>
+
+          <div class="panel stack-md">
+            <div class="row-between">
+              <h2 class="section-title">Rekap Progres Siswa</h2>
+              <div class="field" style="min-width: 240px;">
+                <label for="tc-search">Cari Nama / Kelas Siswa</label>
+                <input id="tc-search" class="input" type="search" value="${esc(teacherFilter)}" placeholder="Cari nama atau kelas…" oninput="onTeacherFilter(this.value)">
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nama</th>
+                    <th>Kelas</th>
+                    <th>Ta'aruf (L1/L2/L3)</th>
+                    <th>Usratī (L1/L2/L3)</th>
+                    <th>Madrasatī (L1/L2/L3)</th>
+                    <th>Bintang</th>
+                    <th>Aktivitas Terakhir</th>
+                  </tr>
+                </thead>
+                <tbody id="teacher-rows">
+                  ${renderTeacherRowsHtml(list)}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <section class="panel-soft stack-md">
+              <h2 class="section-title">Soal yang Sering Salah</h2>
+              ${topMisses.length ? topMisses.map(function (item) {
+                return `
+                  <div class="example-box">
+                    <span dir="auto">${esc(item[0])}</span>
+                    <span class="badge-terracotta">${item[1]}× salah</span>
+                  </div>
+                `;
+              }).join(``) : `<p class="muted">Belum ada catatan kesalahan kuis. Data akan muncul setelah siswa mengerjakan kuis.</p>`}
+            </section>
+
+            <section class="panel-soft stack-md">
+              <h2 class="section-title">Saran Masuk (${appState.feedback.length})</h2>
+              ${appState.feedback.length ? appState.feedback.map(function (f) {
+                return `
+                  <div class="example-box" style="align-items:flex-start;">
+                    <div class="stack-sm">
+                      <strong>${esc(f.n)} <span class="badge-emerald">${esc(f.c)}</span></strong>
+                      <p class="muted">${esc(f.m)}</p>
+                      <small class="muted">${f.e ? esc(f.e) + ` · ` : ``}${esc(f.date || ``)}</small>
+                    </div>
+                  </div>
+                `;
+              }).join(``) : `<p class="muted">Belum ada saran masuk dari siswa atau pengunjung.</p>`}
+
+              <div class="ornament-rule">◆ Keamanan Dasbor ◆</div>
+              <form class="form-row" onsubmit="handlePinChange(event)">
+                <div class="field">
+                  <label for="new-pin">PIN Baru (Minimal 4 Karakter)</label>
+                  <input id="new-pin" class="input" type="password" inputmode="numeric" minlength="4" placeholder="Minimal 4 digit/karakter" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Simpan PIN</button>
+              </form>
+            </section>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderTeacherRowsHtml(list) {
+      const f = teacherFilter.trim().toLowerCase();
+      const filtered = list.filter(function (s) {
+        return (s.name + ` ` + s.cls).toLowerCase().includes(f);
+      });
+      if (filtered.length === 0) {
+        return `<tr><td colspan="7" class="muted">Belum ada data siswa yang cocok. Siswa yang masuk dan berlatih akan tampil di sini.</td></tr>`;
+      }
+      return filtered.map(function (s) {
+        return `
+          <tr>
+            <td><strong>${esc(s.name)}</strong></td>
+            <td>${esc(s.cls)}</td>
+            <td>${s.progress.taaruf.score.join(` / `)}%</td>
+            <td>${s.progress.usrati.score.join(` / `)}%</td>
+            <td>${s.progress.madrasati.score.join(` / `)}%</td>
+            <td>⭐ ${totalStudentStars(s)}/27</td>
+            <td>${esc(s.last || `-`)}</td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function onTeacherFilter(val) {
+      teacherFilter = val;
+      const tbody = document.getElementById(`teacher-rows`);
+      if (!tbody) return;
+      const list = Object.values(appState.students).map(ensureStudentProgress);
+      tbody.innerHTML = renderTeacherRowsHtml(list);
+    }
+
+    function handlePinChange(e) {
+      e.preventDefault();
+      const el = document.getElementById(`new-pin`);
+      if (!el) return;
+      const p = el.value.trim();
+      if (p.length < 4) {
+        showToast(`PIN baru harus minimal 4 karakter.`, true);
+        return;
+      }
+      appState.pin = p;
+      el.value = ``;
+      persistState();
+      showToast(`PIN guru berhasil diperbarui.`, false);
+    }
+
+    function resetStudentData(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Ketuk Lagi untuk Konfirmasi Hapus`;
+        setTimeout(function () {
+          if (btn && btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Hapus Data Siswa`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      appState.students = {};
+      persistState();
+      renderMain();
+      showToast(`Seluruh data siswa berhasil dihapus.`, false);
+    }
+
+    function exportStudentsCsv() {
+      const list = Object.values(appState.students).map(ensureStudentProgress);
+      if (list.length === 0) {
+        showToast(`Belum ada data siswa untuk diekspor.`, true);
+        return;
+      }
+      const header = `Nama,Kelas,Taaruf_L1,Taaruf_L2,Taaruf_L3,Usrati_L1,Usrati_L2,Usrati_L3,Madrasati_L1,Madrasati_L2,Madrasati_L3,Total_Bintang,Aktivitas`;
+      const rows = list.map(function (s) {
+        return [
+          `"` + s.name.replace(/"/g, `""`) + `"`,
+          `"` + s.cls.replace(/"/g, `""`) + `"`,
+          s.progress.taaruf.score[0], s.progress.taaruf.score[1], s.progress.taaruf.score[2],
+          s.progress.usrati.score[0], s.progress.usrati.score[1], s.progress.usrati.score[2],
+          s.progress.madrasati.score[0], s.progress.madrasati.score[1], s.progress.madrasati.score[2],
+          totalStudentStars(s),
+          `"` + (s.last || `-`).replace(/"/g, `""`) + `"`
+        ].join(`,`);
+      });
+      const csv = [header].concat(rows).join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `rekap-mabda.csv`
+        });
+      } else {
+        showToast(`Fitur unduh CSV siap melalui host Notebook.`, false);
+      }
+    }
+
+    /* ===== RENDER UTAMA & INISIALISASI ===== */
+    function renderMain() {
+      const app = document.getElementById(`app`);
+      if (!app) return;
+      let html = ``;
+      if (appState.activeView === `home`) html = renderHome();
+      else if (appState.activeView === `theme`) html = renderTheme();
+      else if (appState.activeView === `about`) html = renderAbout();
+      else if (appState.activeView === `teacher`) html = renderTeacher();
+      else html = renderWelcome();
+      app.innerHTML = html;
+    }
+
+    function renderAll() {
+      renderTopbar();
+      renderMain();
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              pin: saved.pin || DEFAULT_PIN,
+              activeUserKey: saved.activeUserKey || null,
+              activeView: saved.activeView || `welcome`,
+              activeThemeId: saved.activeThemeId && THEMES[saved.activeThemeId] ? saved.activeThemeId : `taaruf`,
+              activeTab: saved.activeTab || `Mufradat`,
+              sound: typeof saved.sound === `boolean` ? saved.sound : true,
+              students: saved.students && typeof saved.students === `object` ? saved.students : {},
+              feedback: Array.isArray(saved.feedback) ? saved.feedback : []
+            };
+          }
+        }
+      } catch (e) {
+        /* Tetap jalankan dengan state bawaan */
+      }
+
+      if (appState.activeView === `home` || appState.activeView === `theme`) {
+        if (!currentStudent()) appState.activeView = `welcome`;
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
